@@ -1,5 +1,9 @@
 # CODESYS single-axis motion control
 
+Vibe coded CODESYS softmotion wrapper.
+
+This is a fairly common thing in complex machines where you don't want to deal with the MC FBs directly. It provides a top level `ST_AxisControl` DUT that allows a clear view into the actual and desired state of the axis that is easily serializable for use in HMIs or SCADA systems. In addition the `FB_AxisControl` FB provides a stripped down set of commonly used motion controls with a internal state machine that ensures ordered start up of the axis.
+
 ## Usage
 
 Select the application in the device tree, then import [AxisControl.export](AxisControl.export) with **Project → Import** in CODESYS 3.5. Select the DUTs and function block. Enable SoftMotion on the controller so the `SM3_Basic` library and its dependencies are available. The wrapper accepts a configured SoftMotion axis of type `AXIS_REF_SM3`. [CODESYS import instructions](https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_project_export_import.html) · [Enable SoftMotion](https://content.helpme-codesys.com/en/CODESYS%20SoftMotion/_sm_cmd_enable_softmotion.html)
@@ -50,7 +54,7 @@ fbAxisX(Axis := AxisX, Control := stAxisX);
 
 `AxisX` is the configured drive. Declare the application's command inputs and use axis-specific speed, acceleration, deceleration and jerk values. Gate the jog inputs with the application's jog permission and release logic.
 
-Each press of Start, Move or Reset generates one request. A press made while Stop or Disable has priority is discarded. Add the CODESYS Standard library if `R_TRIG` is unavailable. [CODESYS R_TRIG](https://content.helpme-codesys.com/en/libs/Standard/Current/Trigger/R_TRIG.html)
+Each press of Start, Move or Reset generates one request. A press made while Stop or Disable has priority is discarded. **The library itself DOES NOT provide interlocks.**
 
 ### Single-axis machine demo
 
@@ -58,9 +62,7 @@ Here's a more involved demo to give a better idea of how the API works.
 
 Assume a finite SoftMotion axis named `AxisX` with a configured homing routine that references the axis at 0.0. For this demo, the four Boolean inputs can be set manually. `xRun` and `xStop` are pushbuttons, `xPhotoeye` is true when the beam is blocked, and `xSafetyAsserted` is true when the E-stop or safety relay trips. That last input is status feedback from the independent safety system.
 
-Press Run to start cycling. The axis homes if needed and moves to 0.0. Each cycle rapids to 200.0, feeds toward 250.0 or when the photoeye is tripped, rapids back to 200.0, then returns to 0.0.
-
-The cycle repeats automatically each time the axis returns to 0.0. Press Stop to finish the current cycle and remain idle at 0.0.
+Press Run to start cycling. The axis homes if needed and moves to 0.0. Each cycle rapids to 200.0, feeds toward to 250.0 *or* until the photoeye is tripped, rapids back to 200.0, then returns to 0.0. The cycle repeats automatically each time the axis returns to 0.0. Press Stop to finish the current cycle and remain idle at 0.0.
 
 A safety assertion or axis fault cancels the cycle and clears the non-retained homed flag. Once the safety system permits operation and the wrapper reports a latched fault, a fresh Stop press requests fault acknowledgement.
 
