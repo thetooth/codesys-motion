@@ -1,0 +1,12 @@
+METHOD PRIVATE NextId : UDINT
+VAR_INPUT
+    CurrentId : UDINT;
+END_VAR
+
+// IMPLEMENTATION
+
+IF CurrentId = UDINT#4294967295 THEN
+    NextId := 1;
+ELSE
+    NextId := CurrentId + 1;
+END_IF;
