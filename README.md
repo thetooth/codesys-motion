@@ -2,54 +2,60 @@
 
 Vibe coded CODESYS softmotion wrapper.
 
-This is a fairly common thing in complex machines where you don't want to deal with the MC FBs directly. It provides a top level `ST_AxisControl` DUT that allows a clear view into the actual and desired state of the axis that is easily serializable for use in HMIs or SCADA systems. In addition the `FB_AxisControl` FB provides a stripped down set of commonly used motion controls with a internal state machine that ensures ordered start up of the axis.
+This is a fairly common thing in complex machines where you don't want to deal with the MC FBs directly. It provides a top level `AxisData` DUT that allows a clear view into the actual and desired state of the axis that is easily serializable for use in HMIs or SCADA systems. In addition the `AxisCtrl` FB provides a stripped down set of commonly used motion controls with a internal state machine that ensures ordered start up of the axis.
 
 ## Usage
 
-Select the application in the device tree, then import [AxisControl.export](AxisControl.export) with **Project → Import** in CODESYS 3.5. Select the DUTs and function block. Enable SoftMotion on the controller so the `SM3_Basic` library and its dependencies are available. The wrapper accepts a configured SoftMotion axis of type `AXIS_REF_SM3`. [CODESYS import instructions](https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_project_export_import.html) · [Enable SoftMotion](https://content.helpme-codesys.com/en/CODESYS%20SoftMotion/_sm_cmd_enable_softmotion.html)
+Select the application in the device tree, then import [AxisControl.export](AxisControl.export) with **Project â†’ Import** in CODESYS 3.5. Select the DUTs and function block. Enable SoftMotion on the controller so the `SM3_Basic` library and its dependencies are available. The wrapper accepts a configured SoftMotion axis of type `AXIS_REF_SM3`. [CODESYS import instructions](https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_project_export_import.html) Â· [Enable SoftMotion](https://content.helpme-codesys.com/en/CODESYS%20SoftMotion/_sm_cmd_enable_softmotion.html)
 
-Create one `ST_AxisControl` and one `FB_AxisControl` for each axis. Keep both non-retained and call the FB once per scan from the axis's motion task, including while stopped or faulted. Bind each instance to the same axis and DUT throughout operation. Route commands through a single owner in that task and give the FB exclusive control of the axis's motion and power blocks.
+Create one `AxisData` and one `AxisCtrl` for each axis. Keep both non-retained and call the FB once per scan from the axis's motion task, including while stopped or faulted. Call `Bind(Axis := ..., Data := ...)` before issuing commands. The first call binds the pair. Calling `Bind` again with the same pair returns `TRUE` and preserves the controller state. A different axis or DUT returns `FALSE` and leaves the original binding in use. Before binding, command methods and the cyclic call return immediately. Route commands through a single owner in that task and give the FB exclusive control of the axis's motion and power blocks.
 
 ### Example
 
 ```iecst
 // Declaration
 VAR
-    fbAxisX : FB_AxisControl;
-    rtStart : R_TRIG;
-    rtMove  : R_TRIG;
-    rtReset : R_TRIG;
-    stAxisX : ST_AxisControl := (
-        MotionDynamics := (Acceleration := 100.0, Deceleration := 100.0, Jerk := 1000.0),
-        StopDeceleration := 100.0,
-        StopJerk := 1000.0
+    axisCtrlX       : AxisCtrl;
+    startEdge       : R_TRIG;
+    moveEdge        : R_TRIG;
+    resetEdge       : R_TRIG;
+    axisDataX       : AxisData := (
+        MotionDynamics := (
+            Acceleration := 100.0, Deceleration := 100.0, Jerk := 1000.0,
+            StopDeceleration := 100.0, StopJerk := 1000.0
+        )
     );
 END_VAR
 ```
 
 ```iecst
-// Sample the pushbuttons every scan, including while stop or disable has priority.
-rtStart(CLK := xStartPressed);
-rtMove(CLK := xMovePressed);
-rtReset(CLK := xResetPressed);
-
-IF xDisable THEN
-    fbAxisX.Disable(Demand := stAxisX.Desired);
-ELSIF xStop THEN
-    fbAxisX.Stop(Demand := stAxisX.Desired);
-ELSIF rtReset.Q THEN
-    fbAxisX.ResetFault(Demand := stAxisX.Desired);
-ELSIF rtStart.Q THEN
-    fbAxisX.Start(Demand := stAxisX.Desired, Speed := 25.0);
-ELSIF rtMove.Q THEN
-    fbAxisX.MoveAbsolute(Demand := stAxisX.Desired, Position := 50.0, Speed := 25.0);
-ELSE
-    fbAxisX.Jog(Demand := stAxisX.Desired, Forward := xJogForward,
-                Reverse := xJogReverse, Speed := 5.0);
+IF NOT axisCtrlX.Bind(Axis := AxisX, Data := axisDataX) THEN
+    axisCtrlX(); // Keep servicing the original pair if the binding is rejected.
+    RETURN;
 END_IF;
 
-fbAxisX(Axis := AxisX, Control := stAxisX);
-// Read stAxisX.Actual after the call.
+// Sample the pushbuttons every scan, including while stop or disable has priority.
+startEdge(CLK := startPressed);
+moveEdge(CLK := movePressed);
+resetEdge(CLK := resetPressed);
+
+IF disablePressed THEN
+    axisCtrlX.Disable();
+ELSIF stopPressed THEN
+    axisCtrlX.Stop();
+ELSIF resetEdge.Q THEN
+    axisCtrlX.ResetFault();
+ELSIF startEdge.Q THEN
+    axisCtrlX.Start(Speed := 25.0);
+ELSIF moveEdge.Q THEN
+    axisCtrlX.MoveAbsolute(Position := 50.0, Speed := 25.0);
+ELSE
+    axisCtrlX.Jog(Forward := jogForward,
+                Reverse := jogReverse, Speed := 5.0);
+END_IF;
+
+axisCtrlX();
+// Read axisDataX.Actual after the call.
 ```
 
 `AxisX` is the configured drive. Declare the application's command inputs and use axis-specific speed, acceleration, deceleration and jerk values. Gate the jog inputs with the application's jog permission and release logic.
@@ -60,18 +66,18 @@ Each press of Start, Move or Reset generates one request. A press made while Sto
 
 Here's a more involved demo to give a better idea of how the API works.
 
-Assume a finite SoftMotion axis named `AxisX` with a configured homing routine that references the axis at 0.0. For this demo, the four Boolean inputs can be set manually. `xRun` and `xStop` are pushbuttons, `xPhotoeye` is true when the beam is blocked, and `xSafetyAsserted` is true when the E-stop or safety relay trips. That last input is status feedback from the independent safety system.
+Assume a finite SoftMotion axis named `AxisX` with a configured homing routine that references the axis at 0.0. For this demo, the four Boolean inputs can be set manually. `runPressed` and `stopPressed` are pushbuttons, `photoeyeBlocked` is true when the beam is blocked, and `safetyAsserted` is true when the E-stop or safety relay trips. That last input is status feedback from the independent safety system.
 
-Press Run to start cycling. The axis homes if needed and moves to 0.0. Each cycle rapids to 200.0, feeds toward to 250.0 *or* until the photoeye is tripped, rapids back to 200.0, then returns to 0.0. The cycle repeats automatically each time the axis returns to 0.0. Press Stop to finish the current cycle and remain idle at 0.0.
+Press Run to start cycling. The axis homes if needed and moves to 0.0. Each cycle rapids to 200.0, feeds toward 250.0 *or* until the photoeye is tripped, rapids back to 200.0, then returns to 0.0. The cycle repeats automatically each time the axis returns to 0.0. Press Stop to finish the current cycle and remain idle at 0.0.
 
 A safety assertion or axis fault cancels the cycle and clears the non-retained homed flag. Once the safety system permits operation and the wrapper reports a latched fault, a fresh Stop press requests fault acknowledgement.
 
-Create this DUT and call `PRG_MachineDemo` once per scan in the axis motion task.
+Create this DUT and call `MachineDemo` once per scan in the axis motion task.
 
 ```iecst
 {attribute 'qualified_only'}
 {attribute 'strict'}
-TYPE E_MachineStep :
+TYPE FeederStep :
 (
     Idle,
     Prepare,
@@ -86,119 +92,126 @@ END_TYPE
 ```
 
 ```iecst
-PROGRAM PRG_MachineDemo
+PROGRAM MachineDemo
 VAR CONSTANT
-    cRapidSpeed : LREAL := 250.0; // Axis units/s
-    cFeedSpeed  : LREAL := 10.0;
+    rapidSpeed      : LREAL := 250.0; // Axis units/s
+    feedSpeed       : LREAL := 10.0;
 END_VAR
 VAR
-    xRun            : BOOL;
-    xStop           : BOOL;
-    xPhotoeye       : BOOL;
-    xSafetyAsserted : BOOL := TRUE;
+    runPressed      : BOOL;
+    stopPressed     : BOOL;
+    photoeyeBlocked : BOOL;
+    safetyAsserted  : BOOL := TRUE;
 
-    xRunWasReleased : BOOL;
-    rtStop          : R_TRIG;
-    eStep           : E_MachineStep := E_MachineStep.Idle;
-	xStopCycle		: BOOL;
-    xHomed          : BOOL;
-    xMoveDone       : BOOL;
-    fbAxisX         : FB_AxisControl;
-    stAxisX         : ST_AxisControl := (
-        MotionDynamics := (Acceleration := 1000.0, Deceleration := 1000.0, Jerk := 1000.0),
-        StopDeceleration := 100.0,
-        StopJerk := 1000.0
+    runWasReleased  : BOOL;
+    stopEdge        : R_TRIG;
+    step            : FeederStep := FeederStep.Idle;
+    stopCycle       : BOOL;
+    homed           : BOOL;
+    moveDone        : BOOL;
+    feeder       : AxisCtrl;
+    feederData       : AxisData := (
+        MotionDynamics := (
+            Acceleration := 1000.0, Deceleration := 1000.0, Jerk := 1000.0,
+            StopDeceleration := 100.0, StopJerk := 1000.0
+        )
     );
 END_VAR
 ```
 
 ```iecst
-// Implementation. Read the feedback published on the previous scan.
-rtStop(CLK := xStop);
-xMoveDone := stAxisX.Actual.Result = E_AxisResult.Done AND
-             stAxisX.Actual.LastCommandId = stAxisX.Desired.CommandId;
+// Associate the axis data with the controller (only needs to be called once)
+IF NOT feeder.Bind(Axis := AxisX, Data := feederData) THEN
+    feeder();
+    RETURN;
+END_IF;
 
-IF xSafetyAsserted THEN
-    fbAxisX.Disable(Demand := stAxisX.Desired);
-    xHomed := FALSE;
-    eStep := E_MachineStep.Idle;
-ELSIF stAxisX.Actual.Fault <> E_AxisFault.None THEN
-    xHomed := FALSE;
-    eStep := E_MachineStep.Idle;
-    IF rtStop.Q AND stAxisX.Actual.State = E_AxisState.Faulted THEN
-        fbAxisX.ResetFault(Demand := stAxisX.Desired);
+// Read the feedback published on the previous scan.
+stopEdge(CLK := stopPressed);
+moveDone := feederData.Actual.Result = AxisResult.Done AND
+             feederData.Actual.LastCommandId = feederData.Desired.CommandId;
+
+IF safetyAsserted THEN
+    feeder.Disable();
+    homed := FALSE;
+    step := FeederStep.Idle;
+ELSIF feederData.Actual.Fault <> AxisFault.None THEN
+    homed := FALSE;
+    step := FeederStep.Idle;
+    IF stopEdge.Q AND feederData.Actual.State = AxisState.Faulted THEN
+        feeder.ResetFault();
     ELSE
-        fbAxisX.Stop(Demand := stAxisX.Desired);
+        feeder.Stop();
     END_IF;
-ELSIF rtStop.Q THEN
-    xStopCycle := TRUE;
+ELSIF stopEdge.Q THEN
+    stopCycle := TRUE;
 ELSE
-    CASE eStep OF
-        E_MachineStep.Idle:
-			xStopCycle := FALSE;
-            fbAxisX.Enable(Demand := stAxisX.Desired);
-            IF xRun AND xRunWasReleased THEN
-                eStep := E_MachineStep.Prepare;
+    CASE step OF
+        FeederStep.Idle:
+            stopCycle := FALSE;
+            feeder.Enable();
+            IF runPressed AND runWasReleased THEN
+                step := FeederStep.Prepare;
             END_IF;
 
-        E_MachineStep.Prepare:
-            IF stAxisX.Actual.Ready THEN
-                IF xHomed THEN
-                    fbAxisX.MoveAbsolute(Demand := stAxisX.Desired, Position := 0.0, Speed := cRapidSpeed);
-                    eStep := E_MachineStep.Start;
+        FeederStep.Prepare:
+            IF feederData.Actual.Ready THEN
+                IF homed THEN
+                    feeder.MoveAbsolute(Position := 0.0, Speed := rapidSpeed);
+                    step := FeederStep.Start;
                 ELSE
-                    fbAxisX.Home(Demand := stAxisX.Desired, ReferencePosition := 0.0);
-                    eStep := E_MachineStep.Homing;
+                    feeder.Home(ReferencePosition := 0.0);
+                    step := FeederStep.Homing;
                 END_IF;
             END_IF;
 
-        E_MachineStep.Homing:
-            IF xMoveDone THEN
-                xHomed := TRUE;
-                fbAxisX.MoveAbsolute(Demand := stAxisX.Desired, Position := 0.0, Speed := cRapidSpeed);
-                eStep := E_MachineStep.Start;
+        FeederStep.Homing:
+            IF moveDone THEN
+                homed := TRUE;
+                feeder.MoveAbsolute(Position := 0.0, Speed := rapidSpeed);
+                step := FeederStep.Start;
             END_IF;
 
-        E_MachineStep.Start:
-            IF xMoveDone THEN
-                fbAxisX.MoveAbsolute(Demand := stAxisX.Desired, Position := 200.0, Speed := cRapidSpeed);
-                eStep := E_MachineStep.RapidIn;
+        FeederStep.Start:
+            IF moveDone THEN
+                feeder.MoveAbsolute(Position := 200.0, Speed := rapidSpeed);
+                step := FeederStep.RapidIn;
             END_IF;
 
-        E_MachineStep.RapidIn:
-            IF xMoveDone THEN
-                fbAxisX.MoveAbsolute(Demand := stAxisX.Desired, Position := 250.0, Speed := cFeedSpeed);
-                eStep := E_MachineStep.Feed;
+        FeederStep.RapidIn:
+            IF moveDone THEN
+                feeder.MoveAbsolute(Position := 250.0, Speed := feedSpeed);
+                step := FeederStep.Feed;
             END_IF;
 
-        E_MachineStep.Feed:
-            IF xPhotoeye OR xMoveDone THEN
-                fbAxisX.MoveAbsolute(Demand := stAxisX.Desired, Position := 200.0, Speed := cRapidSpeed);
-                eStep := E_MachineStep.RapidOut;
+        FeederStep.Feed:
+            IF photoeyeBlocked OR moveDone THEN
+                feeder.MoveAbsolute(Position := 200.0, Speed := rapidSpeed);
+                step := FeederStep.RapidOut;
             END_IF;
 
-        E_MachineStep.RapidOut:
-            IF xMoveDone THEN
-                fbAxisX.MoveAbsolute(Demand := stAxisX.Desired, Position := 0.0, Speed := cRapidSpeed);
-                eStep := E_MachineStep.RepeatCycle;
+        FeederStep.RapidOut:
+            IF moveDone THEN
+                feeder.MoveAbsolute(Position := 0.0, Speed := rapidSpeed);
+                step := FeederStep.RepeatCycle;
             END_IF;
 
-        E_MachineStep.RepeatCycle:
-            IF xMoveDone THEN
-                IF xStopCycle THEN
-					fbAxisX.Stop(Demand := stAxisX.Desired);
-                	eStep := E_MachineStep.Idle;
-				ELSE
-					eStep := E_MachineStep.Start;
-				END_IF;
+        FeederStep.RepeatCycle:
+            IF moveDone THEN
+                IF stopCycle THEN
+                    feeder.Stop();
+                    step := FeederStep.Idle;
+                ELSE
+                    step := FeederStep.Start;
+                END_IF;
             END_IF;
-			
+
     END_CASE;
 END_IF;
 
 // Sample Run even while inhibited so a held button cannot restart the cycle.
-xRunWasReleased := NOT xRun;
-fbAxisX(Axis := AxisX, Control := stAxisX);
+runWasReleased := NOT runPressed;
+feeder();
 ```
 
 ## Commands and feedback
@@ -211,10 +224,12 @@ fbAxisX(Axis := AxisX, Control := stAxisX);
 | `Home`, `MoveAbsolute`, `MoveRelative` | Call once per move, using a rising edge for a held pushbutton. Each call creates a fresh command ID. Homing uses the drive's configured routine. Absolute moves use the shortest path on modulo axes, and relative moves use a signed distance. |
 | `ResetFault` | Acknowledge a latched fault from `Faulted`. The method requests powered idle. The controller calls `MC_Reset` when the axis reports `ErrorStop` and clears wrapper faults once the axis is stationary or disabled and the power block is healthy. |
 
-You can write `Desired` directly using the same contract. Set `Mode` and its parameters before the cyclic call. For each finite move, supply a new nonzero `CommandId`. Read `Actual.LastCommandId`, `LastMode`, and `Result` to track the last accepted move. Leave the ID unchanged after completion and the move executes only once. To acknowledge a fault directly, set `Mode := E_AxisMode.Idle` and change `ResetId` on the same scan while `Actual.State` is `Faulted`. Reset requests are consumed when sampled.
+You can write `Desired` directly using the same contract. Set `Mode` and its parameters before the cyclic call. For each finite move, supply a new nonzero `CommandId`. Read `Actual.LastCommandId`, `LastMode`, and `Result` to track the last accepted move. Leave the ID unchanged after completion and the move executes only once. To acknowledge a fault directly, set `Mode := AxisMode.Idle` and change `ResetId` on the same scan while `Actual.State` is `Faulted`. Reset requests are consumed when sampled.
 
-Changing the active motion mode, changing continuous speed or submitting a new finite command during motion goes through `MC_Stop`. The controller releases `MC_Stop.Execute` after `Done` and waits for standstill before accepting the latest demand. There is no command queue. Motion and stop dynamics are captured when a move is accepted. [CODESYS MC_Stop behavior](https://content.helpme-codesys.com/en/libs/SM3_Basic/Current/SM3_Basic/POUs/Movement/MC_Stop.html)
+Changing the active motion mode, changing continuous speed or submitting a new finite command during motion goes through `MC_Stop`. The controller releases `MC_Stop.Execute` after `Done` and waits for standstill before accepting the latest demand. There is no command queue. The controller captures `MotionDynamics` when it accepts a move, including `AxisDynamics.StopDeceleration` and `AxisDynamics.StopJerk`. [CODESYS MC_Stop behavior](https://content.helpme-codesys.com/en/libs/SM3_Basic/Current/SM3_Basic/POUs/Movement/MC_Stop.html)
 
 `Actual` reports the wrapper state separately from PLCopen axis feedback. Check `StatusValid`, `PositionValid`, `VelocityValid` and `DriveErrorValid` before using the corresponding values. `Fault` and `ErrorId` preserve the first failure, with separate stop and reset error codes. Power is withdrawn if the controlled stop errors or power readiness is lost during motion. After acknowledgement, keep the demand in `Idle` until `Actual.Ready` is true, then issue a fresh motion request. The stop and disable commands are for process control. Machine safety functions must be handled by the machine's safety system. [CODESYS MC_Reset behavior](https://content.helpme-codesys.com/en/libs/SM3_Basic/Current/SM3_Basic/POUs/AdministrativeConfiguration/MC_Reset.html)
 
 The editable declarations and implementations are in [src](src). To regenerate the native export, start CODESYS with `--noUI` and `--runscript` pointing to the full path of `tools/export_axis_control.py`. [CODESYS scripting command line](https://content.helpme-codesys.com/en/CODESYS%20Scripting/_cds_starting_script_via_command_line.html)
+
+Pass `--scriptargs:'--prefix Acme'` to generate `Acme_AxisControl.export` with names such as `Acme_AxisCtrl` and `Acme_AxisData`. Import that file and use the prefixed FB and DUT names in your declarations.

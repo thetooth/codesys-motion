@@ -1,6 +1,6 @@
 {attribute 'qualified_only'}
 {attribute 'strict'}
-TYPE E_AxisMode :
+TYPE AxisMode :
 (
     Disabled,
     Idle,

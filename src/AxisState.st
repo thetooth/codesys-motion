@@ -1,6 +1,6 @@
 {attribute 'qualified_only'}
 {attribute 'strict'}
-TYPE E_AxisState :
+TYPE AxisState :
 (
     Disabled,
     Enabling,

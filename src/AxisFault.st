@@ -1,6 +1,6 @@
 {attribute 'qualified_only'}
 {attribute 'strict'}
-TYPE E_AxisFault :
+TYPE AxisFault :
 (
     None,
     AxisErrorStop,

@@ -6,177 +6,23 @@
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">True</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">f30e29c0-470a-49e1-9909-7766e5ae6d3f</Single>
+        <Single Name="Guid" Type="System.Guid">31a87345-f9f8-4bb5-8548-3ec9d088beda</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-        <Single Name="Name" Type="string">E_AxisFault</Single>
+        <Single Name="Name" Type="string">AxisActual</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577012118087</Single>
+        <Single Name="Timestamp" Type="long">639317294139097641</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">{attribute 'qualified_only'}
-{attribute 'strict'}
-TYPE E_AxisFault :
-(
-    None,
-    AxisErrorStop,
-    Power,
-    ReadStatus,
-    InvalidRequest,
-    Motion,
-    UnexpectedAbort,
-    Stop,
-    PowerLost
-);
-END_TYPE</Single>
-            <Single Name="LineInfoPersistence" Type="string">f30e29c0-470a-49e1-9909-7766e5ae6d3f_Decl_LineIds</Single>
-          </Single>
-        </Single>
-        <Single Name="UniqueIdGenerator" Type="string">22</Single>
-      </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-      <Array Name="Path" Type="string" />
-      <Single Name="Index" Type="int">-1</Single>
-    </Single>
-    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
-      <Single Name="IsRoot" Type="bool">True</Single>
-      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">2abe2590-5f1b-4c12-a4ba-746c647ecf20</Single>
-        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-        <Single Name="Name" Type="string">E_AxisMode</Single>
-        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
-        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
-        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
-          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
-        </Array>
-        <Single Name="Timestamp" Type="long">639316577012416833</Single>
-      </Single>
-      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
-        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
-          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">{attribute 'qualified_only'}
-{attribute 'strict'}
-TYPE E_AxisMode :
-(
-    Disabled,
-    Idle,
-    Velocity,
-    JogForward,
-    JogReverse,
-    Home,
-    Absolute,
-    Relative
-);
-END_TYPE</Single>
-            <Single Name="LineInfoPersistence" Type="string">2abe2590-5f1b-4c12-a4ba-746c647ecf20_Decl_LineIds</Single>
-          </Single>
-        </Single>
-        <Single Name="UniqueIdGenerator" Type="string">21</Single>
-      </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-      <Array Name="Path" Type="string" />
-      <Single Name="Index" Type="int">-1</Single>
-    </Single>
-    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
-      <Single Name="IsRoot" Type="bool">True</Single>
-      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">3fa7e7ca-2dbb-4cfb-b725-18f32517fb0d</Single>
-        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-        <Single Name="Name" Type="string">E_AxisResult</Single>
-        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
-        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
-        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
-          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
-        </Array>
-        <Single Name="Timestamp" Type="long">639316577012612338</Single>
-      </Single>
-      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
-        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
-          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">{attribute 'qualified_only'}
-{attribute 'strict'}
-TYPE E_AxisResult :
-(
-    None,
-    Running,
-    Done,
-    Interrupted,
-    Failed
-);
-END_TYPE</Single>
-            <Single Name="LineInfoPersistence" Type="string">3fa7e7ca-2dbb-4cfb-b725-18f32517fb0d_Decl_LineIds</Single>
-          </Single>
-        </Single>
-        <Single Name="UniqueIdGenerator" Type="string">18</Single>
-      </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-      <Array Name="Path" Type="string" />
-      <Single Name="Index" Type="int">-1</Single>
-    </Single>
-    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
-      <Single Name="IsRoot" Type="bool">True</Single>
-      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">e46d3260-5db5-44fa-925d-2ba709a88838</Single>
-        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-        <Single Name="Name" Type="string">E_AxisState</Single>
-        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
-        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
-        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
-          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
-        </Array>
-        <Single Name="Timestamp" Type="long">639316577012792344</Single>
-      </Single>
-      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
-        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
-          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">{attribute 'qualified_only'}
-{attribute 'strict'}
-TYPE E_AxisState :
-(
-    Disabled,
-    Enabling,
-    Ready,
-    Executing,
-    Stopping,
-    Faulted,
-    Resetting,
-    Disabling
-);
-END_TYPE</Single>
-            <Single Name="LineInfoPersistence" Type="string">e46d3260-5db5-44fa-925d-2ba709a88838_Decl_LineIds</Single>
-          </Single>
-        </Single>
-        <Single Name="UniqueIdGenerator" Type="string">21</Single>
-      </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-      <Array Name="Path" Type="string" />
-      <Single Name="Index" Type="int">-1</Single>
-    </Single>
-    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
-      <Single Name="IsRoot" Type="bool">True</Single>
-      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">5a1a63fa-a7b1-4727-baf7-e34610dbcd09</Single>
-        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-        <Single Name="Name" Type="string">ST_AxisActual</Single>
-        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
-        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
-        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
-          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
-        </Array>
-        <Single Name="Timestamp" Type="long">639316577012957354</Single>
-      </Single>
-      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
-        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
-          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">TYPE ST_AxisActual :
+            <Single Name="TextBlobForSerialisation" Type="string">TYPE AxisActual :
 STRUCT
-    State              : E_AxisState;
-    ActiveMode         : E_AxisMode; // Last selected motion while Executing or Stopping.
+    State              : AxisState;
+    ActiveMode         : AxisMode; // Last selected motion while Executing or Stopping.
     Ready              : BOOL; // A new move can be accepted from standstill.
     RearmRequired      : BOOL; // Observe Idle after fault acknowledgement to rearm motion.
     PowerReady         : BOOL; // MC_Power.Status
@@ -195,10 +41,10 @@ STRUCT
     VelocityValid      : BOOL;
     Velocity           : LREAL;
     AtVelocity         : BOOL; // Target velocity reached for this continuous command.
-    LastMode           : E_AxisMode;
+    LastMode           : AxisMode;
     LastCommandId      : UDINT; // Accepted finite command ID, or zero for continuous motion.
-    Result             : E_AxisResult;
-    Fault              : E_AxisFault; // First fault remains latched until acknowledgement.
+    Result             : AxisResult;
+    Fault              : AxisFault; // First fault remains latched until acknowledgement.
     ErrorId            : SMC_ERROR; // PLCopen block error associated with Fault, if available.
     StopErrorId        : SMC_ERROR; // Additional error if the controlled stop failed.
     ResetErrorId       : SMC_ERROR; // Additional error if the most recent MC_Reset failed.
@@ -208,7 +54,7 @@ STRUCT
     SoftwareLimit      : BOOL;
 END_STRUCT
 END_TYPE</Single>
-            <Single Name="LineInfoPersistence" Type="string">5a1a63fa-a7b1-4727-baf7-e34610dbcd09_Decl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">31a87345-f9f8-4bb5-8548-3ec9d088beda_Decl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="UniqueIdGenerator" Type="string">39</Single>
@@ -220,96 +66,27 @@ END_TYPE</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">True</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">50e15fc9-960c-4822-ba07-31c0ed4b5975</Single>
+        <Single Name="Guid" Type="System.Guid">d159bf29-62f0-4848-8df7-433c22136df7</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-        <Single Name="Name" Type="string">ST_AxisControl</Single>
+        <Single Name="Name" Type="string">AxisData</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577013144656</Single>
+        <Single Name="Timestamp" Type="long">639317294139421488</Single>
       </Single>
       <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">TYPE ST_AxisControl :
+            <Single Name="TextBlobForSerialisation" Type="string">TYPE AxisData :
 STRUCT
-    Desired          : ST_AxisDemand;
-    Actual           : ST_AxisActual;
-    MotionDynamics   : ST_AxisDynamics;
-    StopDeceleration : LREAL; // Configured before accepting motion.
-    StopJerk         : LREAL;
+    Desired        : AxisDemand;
+    Actual         : AxisActual;
+    MotionDynamics : AxisDynamics;
 END_STRUCT
 END_TYPE</Single>
-            <Single Name="LineInfoPersistence" Type="string">50e15fc9-960c-4822-ba07-31c0ed4b5975_Decl_LineIds</Single>
-          </Single>
-        </Single>
-        <Single Name="UniqueIdGenerator" Type="string">13</Single>
-      </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-      <Array Name="Path" Type="string" />
-      <Single Name="Index" Type="int">-1</Single>
-    </Single>
-    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
-      <Single Name="IsRoot" Type="bool">True</Single>
-      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">e3978857-954a-4082-8383-4afd3c3dab6f</Single>
-        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-        <Single Name="Name" Type="string">ST_AxisDemand</Single>
-        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
-        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
-        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
-          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
-        </Array>
-        <Single Name="Timestamp" Type="long">639316577013354655</Single>
-      </Single>
-      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
-        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
-          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">TYPE ST_AxisDemand :
-STRUCT
-    Mode      : E_AxisMode := E_AxisMode.Disabled;
-    Velocity  : LREAL; // Signed for Velocity. Positive magnitude for jog and position moves.
-    Position  : LREAL; // Home reference or absolute target, in axis units.
-    Distance  : LREAL; // Signed relative distance, in axis units.
-    CommandId : UDINT; // New nonzero ID for each Home, Absolute or Relative request.
-    ResetId   : UDINT; // Change this ID to explicitly acknowledge the current fault.
-END_STRUCT
-END_TYPE</Single>
-            <Single Name="LineInfoPersistence" Type="string">e3978857-954a-4082-8383-4afd3c3dab6f_Decl_LineIds</Single>
-          </Single>
-        </Single>
-        <Single Name="UniqueIdGenerator" Type="string">14</Single>
-      </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-      <Array Name="Path" Type="string" />
-      <Single Name="Index" Type="int">-1</Single>
-    </Single>
-    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
-      <Single Name="IsRoot" Type="bool">True</Single>
-      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">f0947dbd-be4a-4618-bc27-0e3180b5e61a</Single>
-        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-        <Single Name="Name" Type="string">ST_AxisDynamics</Single>
-        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
-        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
-        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
-          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
-        </Array>
-        <Single Name="Timestamp" Type="long">639316577013564657</Single>
-      </Single>
-      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
-        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
-          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">TYPE ST_AxisDynamics :
-STRUCT
-    Acceleration : LREAL; // Axis units/s²
-    Deceleration : LREAL; // Axis units/s²
-    Jerk         : LREAL; // Axis units/s³
-END_STRUCT
-END_TYPE</Single>
-            <Single Name="LineInfoPersistence" Type="string">f0947dbd-be4a-4618-bc27-0e3180b5e61a_Decl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">d159bf29-62f0-4848-8df7-433c22136df7_Decl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="UniqueIdGenerator" Type="string">11</Single>
@@ -321,315 +98,540 @@ END_TYPE</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">True</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+        <Single Name="Guid" Type="System.Guid">fdec7c0a-3754-48bf-a8a3-7fd3a822143b</Single>
         <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
-        <Single Name="Name" Type="string">FB_AxisControl</Single>
+        <Single Name="Name" Type="string">AxisDemand</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639317294139638982</Single>
+      </Single>
+      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">TYPE AxisDemand :
+STRUCT
+    Mode      : AxisMode := AxisMode.Disabled;
+    Velocity  : LREAL; // Signed for Velocity. Positive magnitude for jog and position moves.
+    Position  : LREAL; // Home reference or absolute target, in axis units.
+    Distance  : LREAL; // Signed relative distance, in axis units.
+    CommandId : UDINT; // New nonzero ID for each Home, Absolute or Relative request.
+    ResetId   : UDINT; // Change this ID to explicitly acknowledge the current fault.
+END_STRUCT
+END_TYPE</Single>
+            <Single Name="LineInfoPersistence" Type="string">fdec7c0a-3754-48bf-a8a3-7fd3a822143b_Decl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">14</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+      <Array Name="Path" Type="string" />
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">True</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">bb60a0c9-e1bb-4977-900e-bd46a53f6e49</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="Name" Type="string">AxisDynamics</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639317294139902211</Single>
+      </Single>
+      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">TYPE AxisDynamics :
+STRUCT
+    Acceleration     : LREAL; // Axis units/s²
+    Deceleration     : LREAL; // Axis units/s²
+    Jerk             : LREAL; // Axis units/s³
+    StopDeceleration : LREAL; // Axis units/s²
+    StopJerk         : LREAL; // Axis units/s³
+END_STRUCT
+END_TYPE</Single>
+            <Single Name="LineInfoPersistence" Type="string">bb60a0c9-e1bb-4977-900e-bd46a53f6e49_Decl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">13</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+      <Array Name="Path" Type="string" />
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">True</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">14725869-6643-4100-aa3a-789511110cc2</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="Name" Type="string">AxisFault</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639317294140105038</Single>
+      </Single>
+      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE AxisFault :
+(
+    None,
+    AxisErrorStop,
+    Power,
+    ReadStatus,
+    InvalidRequest,
+    Motion,
+    UnexpectedAbort,
+    Stop,
+    PowerLost
+);
+END_TYPE</Single>
+            <Single Name="LineInfoPersistence" Type="string">14725869-6643-4100-aa3a-789511110cc2_Decl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">22</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+      <Array Name="Path" Type="string" />
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">True</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">8c80486f-3e97-484c-8149-3e3fec101262</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="Name" Type="string">AxisMode</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639317294140332205</Single>
+      </Single>
+      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE AxisMode :
+(
+    Disabled,
+    Idle,
+    Velocity,
+    JogForward,
+    JogReverse,
+    Home,
+    Absolute,
+    Relative
+);
+END_TYPE</Single>
+            <Single Name="LineInfoPersistence" Type="string">8c80486f-3e97-484c-8149-3e3fec101262_Decl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">21</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+      <Array Name="Path" Type="string" />
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">True</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">6b672bf5-021c-4e5e-89a9-e6a1bde5bf3a</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="Name" Type="string">AxisResult</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639317294140542243</Single>
+      </Single>
+      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE AxisResult :
+(
+    None,
+    Running,
+    Done,
+    Interrupted,
+    Failed
+);
+END_TYPE</Single>
+            <Single Name="LineInfoPersistence" Type="string">6b672bf5-021c-4e5e-89a9-e6a1bde5bf3a_Decl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">18</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+      <Array Name="Path" Type="string" />
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">True</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">0c54fc49-a287-4d7d-966f-8fc7a95a3e6f</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="Name" Type="string">AxisState</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">2db5746d-d284-4425-9f7f-2663a34b0ebc</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639317294140764212</Single>
+      </Single>
+      <Single Name="Object" Type="{2db5746d-d284-4425-9f7f-2663a34b0ebc}" Method="IArchivable">
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE AxisState :
+(
+    Disabled,
+    Enabling,
+    Ready,
+    Executing,
+    Stopping,
+    Faulted,
+    Resetting,
+    Disabling
+);
+END_TYPE</Single>
+            <Single Name="LineInfoPersistence" Type="string">0c54fc49-a287-4d7d-966f-8fc7a95a3e6f_Decl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="UniqueIdGenerator" Type="string">21</Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+      <Array Name="Path" Type="string" />
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">True</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
+        <Single Name="ParentGuid" Type="System.Guid">00000000-0000-0000-0000-000000000000</Single>
+        <Single Name="Name" Type="string">AxisCtrl</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">6f9dac99-8de1-4efc-8465-68ac443b7d08</Single>
         <Array Name="EmbeddedTypeGuids" Type="System.Guid">
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577014648406</Single>
+        <Single Name="Timestamp" Type="long">639317294141869367</Single>
       </Single>
       <Single Name="Object" Type="{6f9dac99-8de1-4efc-8465-68ac443b7d08}" Method="IArchivable">
         <Single Name="SpecialFunc" Type="{0db3d7bb-cde0-4416-9a7b-ce49a0124323}">None</Single>
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">stDemand := Control.Desired;
-bReset := FALSE;
-bMoveDone := FALSE;
-bMoveAborted := FALSE;
-bMoveError := FALSE;
-bResetRequest := stDemand.ResetId &lt;&gt; udiLastReset;
-udiLastReset := stDemand.ResetId;
+            <Single Name="TextBlobForSerialisation" Type="string">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
 
-bPower := NOT bForcePowerOff AND
-    (stDemand.Mode &lt;&gt; E_AxisMode.Disabled OR
-     eState = E_AxisState.Executing OR eState = E_AxisState.Stopping);
-fbPower(Axis := Axis, Enable := TRUE, bRegulatorOn := bPower, bDriveStart := bPower);
-fbStatus(Axis := Axis, Enable := TRUE);
-fbPosition(Axis := Axis, Enable := TRUE);
-fbVelocity(Axis := Axis, Enable := TRUE);
-fbAxisError(Axis := Axis, Enable := TRUE);
+demand := boundData.Desired;
+executeReset := FALSE;
+moveDone := FALSE;
+moveAborted := FALSE;
+moveError := FALSE;
+resetRequested := demand.ResetId &lt;&gt; lastResetId;
+lastResetId := demand.ResetId;
 
-bFinite := stDemand.Mode = E_AxisMode.Home OR stDemand.Mode = E_AxisMode.Absolute OR
-    stDemand.Mode = E_AxisMode.Relative;
-bContinuous := stDemand.Mode = E_AxisMode.Velocity OR
-    stDemand.Mode = E_AxisMode.JogForward OR stDemand.Mode = E_AxisMode.JogReverse;
-bRequestMotion := bContinuous OR
-    (bFinite AND stDemand.CommandId &lt;&gt; 0 AND stDemand.CommandId &lt;&gt; udiLastFinite);
+powerRequested := NOT forcePowerOff AND
+    (demand.Mode &lt;&gt; AxisMode.Disabled OR
+     state = AxisState.Executing OR state = AxisState.Stopping);
+powerControl(Axis := boundAxis, Enable := TRUE, bRegulatorOn := powerRequested, bDriveStart := powerRequested);
+readStatus(Axis := boundAxis, Enable := TRUE);
+readPosition(Axis := boundAxis, Enable := TRUE);
+readVelocity(Axis := boundAxis, Enable := TRUE);
+readAxisError(Axis := boundAxis, Enable := TRUE);
+
+finiteMove := demand.Mode = AxisMode.Home OR demand.Mode = AxisMode.Absolute OR
+    demand.Mode = AxisMode.Relative;
+continuousMove := demand.Mode = AxisMode.Velocity OR
+    demand.Mode = AxisMode.JogForward OR demand.Mode = AxisMode.JogReverse;
+motionRequested := continuousMove OR
+    (finiteMove AND demand.CommandId &lt;&gt; 0 AND demand.CommandId &lt;&gt; lastFiniteCommandId);
 
 // Read the physical axis before arming any motion block.
-IF eState &lt;&gt; E_AxisState.Faulted AND eState &lt;&gt; E_AxisState.Resetting THEN
-    IF fbStatus.Valid AND fbStatus.ErrorStop THEN
-        Trip(Source := E_AxisFault.AxisErrorStop, Code := SMC_ERROR.SMC_NO_ERROR);
-    ELSIF NOT fbPower.Status AND
-        (eState = E_AxisState.Executing OR
-         (eState = E_AxisState.Stopping AND NOT bStopReleased)) THEN
-        bForcePowerOff := TRUE;
-        Trip(Source := E_AxisFault.PowerLost, Code := SMC_ERROR.SMC_NO_ERROR);
-    ELSIF fbPower.Error THEN
-        Trip(Source := E_AxisFault.Power, Code := fbPower.ErrorID);
-    ELSIF fbStatus.Error OR (NOT fbStatus.Valid AND eState = E_AxisState.Executing) THEN
-        Trip(Source := E_AxisFault.ReadStatus, Code := fbStatus.ErrorID);
+IF state &lt;&gt; AxisState.Faulted AND state &lt;&gt; AxisState.Resetting THEN
+    IF readStatus.Valid AND readStatus.ErrorStop THEN
+        Trip(Source := AxisFault.AxisErrorStop, Code := SMC_ERROR.SMC_NO_ERROR);
+    ELSIF NOT powerControl.Status AND
+        (state = AxisState.Executing OR
+         (state = AxisState.Stopping AND NOT stopReleased)) THEN
+        forcePowerOff := TRUE;
+        Trip(Source := AxisFault.PowerLost, Code := SMC_ERROR.SMC_NO_ERROR);
+    ELSIF powerControl.Error THEN
+        Trip(Source := AxisFault.Power, Code := powerControl.ErrorID);
+    ELSIF readStatus.Error OR (NOT readStatus.Valid AND state = AxisState.Executing) THEN
+        Trip(Source := AxisFault.ReadStatus, Code := readStatus.ErrorID);
     END_IF;
 END_IF;
 
-CASE eState OF
-    E_AxisState.Disabled, E_AxisState.Disabling, E_AxisState.Enabling, E_AxisState.Ready:
-        IF NOT bPower THEN
-            IF fbStatus.Valid AND fbStatus.Disabled AND NOT fbPower.bRegulatorRealState THEN
-                eState := E_AxisState.Disabled;
+CASE state OF
+    AxisState.Disabled, AxisState.Disabling, AxisState.Enabling, AxisState.Ready:
+        IF NOT powerRequested THEN
+            IF readStatus.Valid AND readStatus.Disabled AND NOT powerControl.bRegulatorRealState THEN
+                state := AxisState.Disabled;
             ELSE
-                eState := E_AxisState.Disabling;
+                state := AxisState.Disabling;
             END_IF;
-        ELSIF fbPower.Status AND fbStatus.Valid AND fbStatus.StandStill THEN
-            eState := E_AxisState.Ready;
-            IF stDemand.Mode = E_AxisMode.Idle THEN
-                bRequireIdle := FALSE;
+        ELSIF powerControl.Status AND readStatus.Valid AND readStatus.StandStill THEN
+            state := AxisState.Ready;
+            IF demand.Mode = AxisMode.Idle THEN
+                requireIdle := FALSE;
             END_IF;
-            IF bRequestMotion AND NOT bRequireIdle AND NOT bRearmMotion THEN
-                IF NOT (Control.StopDeceleration &gt; 0.0 AND Control.StopJerk &gt; 0.0)
-                    OR (stDemand.Mode &lt;&gt; E_AxisMode.Home AND
-                        NOT (Control.MotionDynamics.Acceleration &gt; 0.0 AND
-                             Control.MotionDynamics.Deceleration &gt; 0.0 AND
-                             Control.MotionDynamics.Jerk &gt; 0.0 AND
-                             (stDemand.Velocity &gt; 0.0 OR
-                              (stDemand.Mode = E_AxisMode.Velocity AND stDemand.Velocity &lt; 0.0)))) THEN
-                    Trip(Source := E_AxisFault.InvalidRequest, Code := SMC_ERROR.SMC_NO_ERROR);
+            IF motionRequested AND NOT requireIdle AND NOT rearmMotion THEN
+                IF NOT (boundData.MotionDynamics.StopDeceleration &gt; 0.0 AND
+                        boundData.MotionDynamics.StopJerk &gt; 0.0)
+                    OR (demand.Mode &lt;&gt; AxisMode.Home AND
+                        NOT (boundData.MotionDynamics.Acceleration &gt; 0.0 AND
+                             boundData.MotionDynamics.Deceleration &gt; 0.0 AND
+                             boundData.MotionDynamics.Jerk &gt; 0.0 AND
+                             (demand.Velocity &gt; 0.0 OR
+                              (demand.Mode = AxisMode.Velocity AND demand.Velocity &lt; 0.0)))) THEN
+                    Trip(Source := AxisFault.InvalidRequest, Code := SMC_ERROR.SMC_NO_ERROR);
                 ELSE
-                    stActive := stDemand;
-                    stDynamics := Control.MotionDynamics;
-                    lrStopDecel := Control.StopDeceleration;
-                    lrStopJerk := Control.StopJerk;
-                    lrRunVelocity := ABS(stDemand.Velocity);
-                    eRunDirection := MC_DIRECTION.positive;
-                    IF stDemand.Mode = E_AxisMode.JogReverse OR stDemand.Velocity &lt; 0.0 THEN
-                        eRunDirection := MC_DIRECTION.negative;
+                    activeDemand := demand;
+                    activeDynamics := boundData.MotionDynamics;
+                    runVelocity := ABS(demand.Velocity);
+                    runDirection := MC_DIRECTION.positive;
+                    IF demand.Mode = AxisMode.JogReverse OR demand.Velocity &lt; 0.0 THEN
+                        runDirection := MC_DIRECTION.negative;
                     END_IF;
-                    eLastMode := stDemand.Mode;
-                    IF bFinite THEN
-                        udiLastFinite := stDemand.CommandId;
+                    lastMode := demand.Mode;
+                    IF finiteMove THEN
+                        lastFiniteCommandId := demand.CommandId;
                     ELSE
-                        stActive.CommandId := 0;
+                        activeDemand.CommandId := 0;
                     END_IF;
-                    eResult := E_AxisResult.Running;
-                    eState := E_AxisState.Executing;
+                    result := AxisResult.Running;
+                    state := AxisState.Executing;
                 END_IF;
             END_IF;
         ELSE
-            eState := E_AxisState.Enabling;
+            state := AxisState.Enabling;
         END_IF;
 
-    E_AxisState.Executing:
-        IF stDemand.Mode &lt;&gt; stActive.Mode OR
-            (bFinite AND stDemand.CommandId &lt;&gt; stActive.CommandId) OR
-            (bContinuous AND stDemand.Velocity &lt;&gt; stActive.Velocity) THEN
-            eResult := E_AxisResult.Interrupted;
-            bStopReleased := FALSE;
-            eState := E_AxisState.Stopping;
+    AxisState.Executing:
+        IF demand.Mode &lt;&gt; activeDemand.Mode OR
+            (finiteMove AND demand.CommandId &lt;&gt; activeDemand.CommandId) OR
+            (continuousMove AND demand.Velocity &lt;&gt; activeDemand.Velocity) THEN
+            result := AxisResult.Interrupted;
+            stopReleased := FALSE;
+            state := AxisState.Stopping;
         END_IF;
 
-    E_AxisState.Stopping:
-        IF bStopReleased AND fbStatus.Valid AND fbStatus.StandStill THEN
-            IF eFault &lt;&gt; E_AxisFault.None THEN
-                eState := E_AxisState.Faulted;
+    AxisState.Stopping:
+        IF stopReleased AND readStatus.Valid AND readStatus.StandStill THEN
+            IF fault &lt;&gt; AxisFault.None THEN
+                state := AxisState.Faulted;
             ELSE
                 // Select the next request on the following scan, after the stop is released.
-                eState := E_AxisState.Ready;
+                state := AxisState.Ready;
             END_IF;
         END_IF;
 
-    E_AxisState.Faulted:
-        IF bResetRequest AND stDemand.Mode = E_AxisMode.Idle AND fbStatus.Valid THEN
-            eResetError := SMC_ERROR.SMC_NO_ERROR;
-            IF fbStatus.ErrorStop THEN
-                eState := E_AxisState.Resetting;
-                bReset := TRUE;
-            ELSIF (fbStatus.StandStill OR fbStatus.Disabled) AND NOT fbPower.Error THEN
+    AxisState.Faulted:
+        IF resetRequested AND demand.Mode = AxisMode.Idle AND readStatus.Valid THEN
+            resetErrorId := SMC_ERROR.SMC_NO_ERROR;
+            IF readStatus.ErrorStop THEN
+                state := AxisState.Resetting;
+                executeReset := TRUE;
+            ELSIF (readStatus.StandStill OR readStatus.Disabled) AND NOT powerControl.Error THEN
                 ClearFault();
             END_IF;
         END_IF;
 
-    E_AxisState.Resetting:
-        IF fbReset.Error THEN
-            eResetError := fbReset.ErrorID;
-            eState := E_AxisState.Faulted;
-        ELSIF fbReset.Done AND fbStatus.Valid AND NOT fbStatus.ErrorStop THEN
+    AxisState.Resetting:
+        IF resetAxis.Error THEN
+            resetErrorId := resetAxis.ErrorID;
+            state := AxisState.Faulted;
+        ELSIF resetAxis.Done AND readStatus.Valid AND NOT readStatus.ErrorStop THEN
             ClearFault();
         ELSE
-            bReset := TRUE;
+            executeReset := TRUE;
         END_IF;
 END_CASE;
 
 // All motion blocks are called every scan, including after interruption.
-bRearmMotion := FALSE;
-bHome := eState = E_AxisState.Executing AND stActive.Mode = E_AxisMode.Home;
-bAbsolute := eState = E_AxisState.Executing AND stActive.Mode = E_AxisMode.Absolute;
-bRelative := eState = E_AxisState.Executing AND stActive.Mode = E_AxisMode.Relative;
-bRun := eState = E_AxisState.Executing AND NOT (bHome OR bAbsolute OR bRelative);
-bStop := eState = E_AxisState.Stopping AND NOT bStopReleased;
+rearmMotion := FALSE;
+executeHome := state = AxisState.Executing AND activeDemand.Mode = AxisMode.Home;
+executeAbsolute := state = AxisState.Executing AND activeDemand.Mode = AxisMode.Absolute;
+executeRelative := state = AxisState.Executing AND activeDemand.Mode = AxisMode.Relative;
+executeVelocity := state = AxisState.Executing AND NOT (executeHome OR executeAbsolute OR executeRelative);
+executeStop := state = AxisState.Stopping AND NOT stopReleased;
 
-fbHome(Axis := Axis, Execute := bHome, Position := stActive.Position);
-fbAbsolute(Axis := Axis, Execute := bAbsolute, Position := stActive.Position,
-    Velocity := stActive.Velocity, Acceleration := stDynamics.Acceleration,
-    Deceleration := stDynamics.Deceleration, Jerk := stDynamics.Jerk,
+homeAxis(Axis := boundAxis, Execute := executeHome, Position := activeDemand.Position);
+absoluteMotion(Axis := boundAxis, Execute := executeAbsolute, Position := activeDemand.Position,
+    Velocity := activeDemand.Velocity, Acceleration := activeDynamics.Acceleration,
+    Deceleration := activeDynamics.Deceleration, Jerk := activeDynamics.Jerk,
     Direction := MC_DIRECTION.shortest, BufferMode := MC_BUFFER_MODE.Aborting);
-fbRelative(Axis := Axis, Execute := bRelative, Distance := stActive.Distance,
-    Velocity := stActive.Velocity, Acceleration := stDynamics.Acceleration,
-    Deceleration := stDynamics.Deceleration, Jerk := stDynamics.Jerk,
+relativeMotion(Axis := boundAxis, Execute := executeRelative, Distance := activeDemand.Distance,
+    Velocity := activeDemand.Velocity, Acceleration := activeDynamics.Acceleration,
+    Deceleration := activeDynamics.Deceleration, Jerk := activeDynamics.Jerk,
     BufferMode := MC_BUFFER_MODE.Aborting);
-fbRun(Axis := Axis, Execute := bRun, Velocity := lrRunVelocity,
-    Acceleration := stDynamics.Acceleration, Deceleration := stDynamics.Deceleration,
-    Jerk := stDynamics.Jerk, Direction := eRunDirection, BufferMode := MC_BUFFER_MODE.Aborting);
-fbStop(Axis := Axis, Execute := bStop, Deceleration := lrStopDecel, Jerk := lrStopJerk);
-fbReset(Axis := Axis, Execute := bReset);
+velocityMotion(Axis := boundAxis, Execute := executeVelocity, Velocity := runVelocity,
+    Acceleration := activeDynamics.Acceleration, Deceleration := activeDynamics.Deceleration,
+    Jerk := activeDynamics.Jerk, Direction := runDirection, BufferMode := MC_BUFFER_MODE.Aborting);
+stopMotion(Axis := boundAxis, Execute := executeStop, Deceleration := activeDynamics.StopDeceleration,
+    Jerk := activeDynamics.StopJerk);
+resetAxis(Axis := boundAxis, Execute := executeReset);
 
 // Inspect only the block which owned this scan. CommandAborted from a planned stop is expected.
-IF bHome THEN
-    bMoveDone := fbHome.Done;
-    bMoveAborted := fbHome.CommandAborted;
-    bMoveError := fbHome.Error;
-    eMoveError := fbHome.ErrorID;
-ELSIF bAbsolute THEN
-    bMoveDone := fbAbsolute.Done;
-    bMoveAborted := fbAbsolute.CommandAborted;
-    bMoveError := fbAbsolute.Error;
-    eMoveError := fbAbsolute.ErrorID;
-ELSIF bRelative THEN
-    bMoveDone := fbRelative.Done;
-    bMoveAborted := fbRelative.CommandAborted;
-    bMoveError := fbRelative.Error;
-    eMoveError := fbRelative.ErrorID;
-ELSIF bRun THEN
-    bMoveAborted := fbRun.CommandAborted;
-    bMoveError := fbRun.Error;
-    eMoveError := fbRun.ErrorID;
+IF executeHome THEN
+    moveDone := homeAxis.Done;
+    moveAborted := homeAxis.CommandAborted;
+    moveError := homeAxis.Error;
+    moveErrorId := homeAxis.ErrorID;
+ELSIF executeAbsolute THEN
+    moveDone := absoluteMotion.Done;
+    moveAborted := absoluteMotion.CommandAborted;
+    moveError := absoluteMotion.Error;
+    moveErrorId := absoluteMotion.ErrorID;
+ELSIF executeRelative THEN
+    moveDone := relativeMotion.Done;
+    moveAborted := relativeMotion.CommandAborted;
+    moveError := relativeMotion.Error;
+    moveErrorId := relativeMotion.ErrorID;
+ELSIF executeVelocity THEN
+    moveAborted := velocityMotion.CommandAborted;
+    moveError := velocityMotion.Error;
+    moveErrorId := velocityMotion.ErrorID;
 END_IF;
 
-IF bMoveError THEN
-    Trip(Source := E_AxisFault.Motion, Code := eMoveError);
-ELSIF bMoveAborted THEN
-    Trip(Source := E_AxisFault.UnexpectedAbort, Code := SMC_ERROR.SMC_NO_ERROR);
-ELSIF bMoveDone THEN
-    eResult := E_AxisResult.Done;
+IF moveError THEN
+    Trip(Source := AxisFault.Motion, Code := moveErrorId);
+ELSIF moveAborted THEN
+    Trip(Source := AxisFault.UnexpectedAbort, Code := SMC_ERROR.SMC_NO_ERROR);
+ELSIF moveDone THEN
+    result := AxisResult.Done;
     // Give this Execute input a low scan before accepting another finite move.
-    bRearmMotion := TRUE;
-    eState := E_AxisState.Ready;
+    rearmMotion := TRUE;
+    state := AxisState.Ready;
 END_IF;
 
-IF bStop THEN
-    IF fbStop.Error THEN
-        eStopError := fbStop.ErrorID;
-        bForcePowerOff := TRUE;
-        Trip(Source := E_AxisFault.Stop, Code := fbStop.ErrorID);
-    ELSIF fbStop.Done THEN
-        bStopReleased := TRUE;
+IF executeStop THEN
+    IF stopMotion.Error THEN
+        stopErrorId := stopMotion.ErrorID;
+        forcePowerOff := TRUE;
+        Trip(Source := AxisFault.Stop, Code := stopMotion.ErrorID);
+    ELSIF stopMotion.Done THEN
+        stopReleased := TRUE;
     END_IF;
 END_IF;
 
-Control.Actual.State := eState;
-Control.Actual.ActiveMode := stActive.Mode;
-IF eState &lt;&gt; E_AxisState.Executing AND eState &lt;&gt; E_AxisState.Stopping THEN
-    Control.Actual.ActiveMode := E_AxisMode.Idle;
+boundData.Actual.State := state;
+boundData.Actual.ActiveMode := activeDemand.Mode;
+IF state &lt;&gt; AxisState.Executing AND state &lt;&gt; AxisState.Stopping THEN
+    boundData.Actual.ActiveMode := AxisMode.Idle;
 END_IF;
-Control.Actual.Ready := eState = E_AxisState.Ready AND bPower AND
-    stDemand.Mode &lt;&gt; E_AxisMode.Disabled AND fbPower.Status AND
-    fbStatus.Valid AND fbStatus.StandStill AND NOT bRequireIdle AND NOT bRearmMotion;
-Control.Actual.RearmRequired := bRequireIdle;
-Control.Actual.PowerReady := fbPower.Status;
-Control.Actual.RegulatorOn := fbPower.bRegulatorRealState;
-Control.Actual.StatusValid := fbStatus.Valid;
-Control.Actual.Disabled := fbStatus.Valid AND fbStatus.Disabled;
-Control.Actual.Standstill := fbStatus.Valid AND fbStatus.StandStill;
-Control.Actual.ErrorStop := fbStatus.Valid AND fbStatus.ErrorStop;
-Control.Actual.Stopping := fbStatus.Valid AND fbStatus.Stopping;
-Control.Actual.Homing := fbStatus.Valid AND fbStatus.Homing;
-Control.Actual.DiscreteMotion := fbStatus.Valid AND fbStatus.DiscreteMotion;
-Control.Actual.ContinuousMotion := fbStatus.Valid AND fbStatus.ContinuousMotion;
-Control.Actual.SynchronizedMotion := fbStatus.Valid AND fbStatus.SynchronizedMotion;
-Control.Actual.PositionValid := fbPosition.Valid;
-Control.Actual.Position := fbPosition.Position;
-Control.Actual.VelocityValid := fbVelocity.Valid;
-Control.Actual.Velocity := fbVelocity.Velocity;
-Control.Actual.AtVelocity := bRun AND eState = E_AxisState.Executing AND fbRun.InVelocity;
-Control.Actual.LastMode := eLastMode;
-Control.Actual.LastCommandId := stActive.CommandId;
-Control.Actual.Result := eResult;
-Control.Actual.Fault := eFault;
-Control.Actual.ErrorId := eError;
-Control.Actual.StopErrorId := eStopError;
-Control.Actual.ResetErrorId := eResetError;
-Control.Actual.DriveErrorValid := fbAxisError.Valid;
-Control.Actual.DriveError := fbAxisError.Valid AND fbAxisError.AxisError;
-Control.Actual.DriveErrorId := fbAxisError.AxisErrorID;
-Control.Actual.SoftwareLimit := fbAxisError.Valid AND fbAxisError.SWEndSwitchActive;</Single>
-            <Single Name="LineInfoPersistence" Type="string">e4d8414b-0c82-4fc8-8b10-887278727181_Impl_LineIds</Single>
+boundData.Actual.Ready := state = AxisState.Ready AND powerRequested AND
+    demand.Mode &lt;&gt; AxisMode.Disabled AND powerControl.Status AND
+    readStatus.Valid AND readStatus.StandStill AND NOT requireIdle AND NOT rearmMotion;
+boundData.Actual.RearmRequired := requireIdle;
+boundData.Actual.PowerReady := powerControl.Status;
+boundData.Actual.RegulatorOn := powerControl.bRegulatorRealState;
+boundData.Actual.StatusValid := readStatus.Valid;
+boundData.Actual.Disabled := readStatus.Valid AND readStatus.Disabled;
+boundData.Actual.Standstill := readStatus.Valid AND readStatus.StandStill;
+boundData.Actual.ErrorStop := readStatus.Valid AND readStatus.ErrorStop;
+boundData.Actual.Stopping := readStatus.Valid AND readStatus.Stopping;
+boundData.Actual.Homing := readStatus.Valid AND readStatus.Homing;
+boundData.Actual.DiscreteMotion := readStatus.Valid AND readStatus.DiscreteMotion;
+boundData.Actual.ContinuousMotion := readStatus.Valid AND readStatus.ContinuousMotion;
+boundData.Actual.SynchronizedMotion := readStatus.Valid AND readStatus.SynchronizedMotion;
+boundData.Actual.PositionValid := readPosition.Valid;
+boundData.Actual.Position := readPosition.Position;
+boundData.Actual.VelocityValid := readVelocity.Valid;
+boundData.Actual.Velocity := readVelocity.Velocity;
+boundData.Actual.AtVelocity := executeVelocity AND state = AxisState.Executing AND velocityMotion.InVelocity;
+boundData.Actual.LastMode := lastMode;
+boundData.Actual.LastCommandId := activeDemand.CommandId;
+boundData.Actual.Result := result;
+boundData.Actual.Fault := fault;
+boundData.Actual.ErrorId := errorId;
+boundData.Actual.StopErrorId := stopErrorId;
+boundData.Actual.ResetErrorId := resetErrorId;
+boundData.Actual.DriveErrorValid := readAxisError.Valid;
+boundData.Actual.DriveError := readAxisError.Valid AND readAxisError.AxisError;
+boundData.Actual.DriveErrorId := readAxisError.AxisErrorID;
+boundData.Actual.SoftwareLimit := readAxisError.Valid AND readAxisError.SWEndSwitchActive;</Single>
+            <Single Name="LineInfoPersistence" Type="string">3ba934f2-db18-4c22-b587-c1df9acf5e95_Impl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">FUNCTION_BLOCK FB_AxisControl
-VAR_IN_OUT
-    Axis    : AXIS_REF_SM3;
-    Control : ST_AxisControl;
-END_VAR
+            <Single Name="TextBlobForSerialisation" Type="string">FUNCTION_BLOCK AxisCtrl
 VAR
-    fbPower        : MC_Power;
-    fbStatus       : MC_ReadStatus;
-    fbPosition     : MC_ReadActualPosition;
-    fbVelocity     : MC_ReadActualVelocity;
-    fbAxisError    : MC_ReadAxisError;
-    fbHome         : MC_Home;
-    fbAbsolute     : MC_MoveAbsolute;
-    fbRelative     : MC_MoveRelative;
-    fbRun          : MC_MoveVelocity;
-    fbStop         : MC_Stop;
-    fbReset        : MC_Reset;
+    boundAxis           : REFERENCE TO AXIS_REF_SM3;
+    boundData           : REFERENCE TO AxisData;
+    bindingSet          : BOOL;
 
-    eState         : E_AxisState;
-    eFault         : E_AxisFault;
-    eLastMode      : E_AxisMode;
-    eResult        : E_AxisResult;
-    eError         : SMC_ERROR;
-    eStopError     : SMC_ERROR;
-    eResetError    : SMC_ERROR;
-    stActive       : ST_AxisDemand;
-    stDynamics     : ST_AxisDynamics;
-    lrStopDecel    : LREAL;
-    lrStopJerk     : LREAL;
-    lrRunVelocity  : LREAL;
-    eRunDirection  : MC_DIRECTION;
-    udiLastFinite  : UDINT;
-    udiLastReset   : UDINT;
-    bStopReleased  : BOOL;
-    bForcePowerOff : BOOL;
-    bRequireIdle   : BOOL;
-    bRearmMotion   : BOOL;
+    powerControl        : MC_Power;
+    readStatus          : MC_ReadStatus;
+    readPosition        : MC_ReadActualPosition;
+    readVelocity        : MC_ReadActualVelocity;
+    readAxisError       : MC_ReadAxisError;
+    homeAxis            : MC_Home;
+    absoluteMotion      : MC_MoveAbsolute;
+    relativeMotion      : MC_MoveRelative;
+    velocityMotion      : MC_MoveVelocity;
+    stopMotion          : MC_Stop;
+    resetAxis           : MC_Reset;
+
+    state               : AxisState;
+    fault               : AxisFault;
+    lastMode            : AxisMode;
+    result              : AxisResult;
+    errorId             : SMC_ERROR;
+    stopErrorId         : SMC_ERROR;
+    resetErrorId        : SMC_ERROR;
+    activeDemand        : AxisDemand;
+    activeDynamics      : AxisDynamics;
+    runVelocity         : LREAL;
+    runDirection        : MC_DIRECTION;
+    lastFiniteCommandId : UDINT;
+    lastResetId         : UDINT;
+    stopReleased        : BOOL;
+    forcePowerOff       : BOOL;
+    requireIdle         : BOOL;
+    rearmMotion         : BOOL;
 END_VAR
 VAR_TEMP
-    stDemand       : ST_AxisDemand;
-    bPower         : BOOL;
-    bResetRequest  : BOOL;
-    bFinite        : BOOL;
-    bContinuous    : BOOL;
-    bRequestMotion : BOOL;
-    bHome          : BOOL;
-    bAbsolute      : BOOL;
-    bRelative      : BOOL;
-    bRun           : BOOL;
-    bStop          : BOOL;
-    bReset         : BOOL;
-    bMoveDone      : BOOL;
-    bMoveAborted   : BOOL;
-    bMoveError     : BOOL;
-    eMoveError     : SMC_ERROR;
+    demand              : AxisDemand;
+    powerRequested      : BOOL;
+    resetRequested      : BOOL;
+    finiteMove          : BOOL;
+    continuousMove      : BOOL;
+    motionRequested     : BOOL;
+    executeHome         : BOOL;
+    executeAbsolute     : BOOL;
+    executeRelative     : BOOL;
+    executeVelocity     : BOOL;
+    executeStop         : BOOL;
+    executeReset        : BOOL;
+    moveDone            : BOOL;
+    moveAborted         : BOOL;
+    moveError           : BOOL;
+    moveErrorId         : SMC_ERROR;
 END_VAR</Single>
-            <Single Name="LineInfoPersistence" Type="string">e4d8414b-0c82-4fc8-8b10-887278727181_Decl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">3ba934f2-db18-4c22-b587-c1df9acf5e95_Decl_LineIds</Single>
           </Single>
         </Single>
-        <Single Name="UniqueIdGenerator" Type="string">292</Single>
+        <Single Name="UniqueIdGenerator" Type="string">294</Single>
         <Single Name="POULevel" Type="{8e575c5b-1d37-49c6-941b-5c0ec7874787}">Standard</Single>
         <List Name="ChildObjectGuids" Type="System.Collections.ArrayList" />
         <Single Name="AddAttributeSubsequent" Type="bool">False</Single>
@@ -641,8 +643,54 @@ END_VAR</Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">2cab7ce1-d0df-4659-87a8-91dc8add2625</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+        <Single Name="Guid" Type="System.Guid">983bac1c-48a2-4728-89be-ee5ef5f6d1d2</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
+        <Single Name="Name" Type="string">Bind</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+          <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639317294142777850</Single>
+      </Single>
+      <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
+        <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">Bind := FALSE;
+IF NOT bindingSet THEN
+    boundAxis REF= Axis;
+    boundData REF= Data;
+    bindingSet := TRUE;
+    Bind := TRUE;
+ELSIF IsBound() THEN
+    Bind := (ADR(boundAxis) = ADR(Axis)) AND (ADR(boundData) = ADR(Data));
+END_IF;</Single>
+            <Single Name="LineInfoPersistence" Type="string">983bac1c-48a2-4728-89be-ee5ef5f6d1d2_Impl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">METHOD PUBLIC Bind : BOOL
+VAR_IN_OUT
+    Axis : AXIS_REF_SM3;
+    Data : AxisData;
+END_VAR</Single>
+            <Single Name="LineInfoPersistence" Type="string">983bac1c-48a2-4728-89be-ee5ef5f6d1d2_Decl_LineIds</Single>
+          </Single>
+        </Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">AxisCtrl</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">ebd293ed-4200-432b-8145-738a69895437</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
         <Single Name="Name" Type="string">ClearFault</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
@@ -650,38 +698,38 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577015477716</Single>
+        <Single Name="Timestamp" Type="long">639317294143282506</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">eFault := E_AxisFault.None;
-eError := SMC_ERROR.SMC_NO_ERROR;
-eStopError := SMC_ERROR.SMC_NO_ERROR;
-eResetError := SMC_ERROR.SMC_NO_ERROR;
-bForcePowerOff := FALSE;
-eState := E_AxisState.Enabling;</Single>
-            <Single Name="LineInfoPersistence" Type="string">2cab7ce1-d0df-4659-87a8-91dc8add2625_Impl_LineIds</Single>
+            <Single Name="TextBlobForSerialisation" Type="string">fault := AxisFault.None;
+errorId := SMC_ERROR.SMC_NO_ERROR;
+stopErrorId := SMC_ERROR.SMC_NO_ERROR;
+resetErrorId := SMC_ERROR.SMC_NO_ERROR;
+forcePowerOff := FALSE;
+state := AxisState.Enabling;</Single>
+            <Single Name="LineInfoPersistence" Type="string">ebd293ed-4200-432b-8145-738a69895437_Impl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
             <Single Name="TextBlobForSerialisation" Type="string">METHOD PRIVATE ClearFault</Single>
-            <Single Name="LineInfoPersistence" Type="string">2cab7ce1-d0df-4659-87a8-91dc8add2625_Decl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">ebd293ed-4200-432b-8145-738a69895437_Decl_LineIds</Single>
           </Single>
         </Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
       <Array Name="Path" Type="string">
-        <Single Type="string">FB_AxisControl</Single>
+        <Single Type="string">AxisCtrl</Single>
       </Array>
       <Single Name="Index" Type="int">-1</Single>
     </Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">a1ca52e3-a7ff-4b42-8a4b-60346129b0d5</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+        <Single Name="Guid" Type="System.Guid">3601c8ed-2bad-4386-aeae-083b5b7c054d</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
         <Single Name="Name" Type="string">Disable</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
@@ -689,36 +737,37 @@ eState := E_AxisState.Enabling;</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577015920096</Single>
+        <Single Name="Timestamp" Type="long">639317294143800019</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">Demand.Mode := E_AxisMode.Disabled;</Single>
-            <Single Name="LineInfoPersistence" Type="string">a1ca52e3-a7ff-4b42-8a4b-60346129b0d5_Impl_LineIds</Single>
+            <Single Name="TextBlobForSerialisation" Type="string">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+boundData.Desired.Mode := AxisMode.Disabled;</Single>
+            <Single Name="LineInfoPersistence" Type="string">3601c8ed-2bad-4386-aeae-083b5b7c054d_Impl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">METHOD PUBLIC Disable
-VAR_IN_OUT
-    Demand : ST_AxisDemand;
-END_VAR</Single>
-            <Single Name="LineInfoPersistence" Type="string">a1ca52e3-a7ff-4b42-8a4b-60346129b0d5_Decl_LineIds</Single>
+            <Single Name="TextBlobForSerialisation" Type="string">METHOD PUBLIC Disable</Single>
+            <Single Name="LineInfoPersistence" Type="string">3601c8ed-2bad-4386-aeae-083b5b7c054d_Decl_LineIds</Single>
           </Single>
         </Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
       <Array Name="Path" Type="string">
-        <Single Type="string">FB_AxisControl</Single>
+        <Single Type="string">AxisCtrl</Single>
       </Array>
       <Single Name="Index" Type="int">-1</Single>
     </Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">7d1c8a1d-3618-4438-bc9a-beb5d0883649</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+        <Single Name="Guid" Type="System.Guid">f8e1c0ff-6d70-4673-839b-cf19b7dac6aa</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
         <Single Name="Name" Type="string">Enable</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
@@ -726,36 +775,37 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577016342262</Single>
+        <Single Name="Timestamp" Type="long">639317294144307492</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">Demand.Mode := E_AxisMode.Idle;</Single>
-            <Single Name="LineInfoPersistence" Type="string">7d1c8a1d-3618-4438-bc9a-beb5d0883649_Impl_LineIds</Single>
+            <Single Name="TextBlobForSerialisation" Type="string">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+boundData.Desired.Mode := AxisMode.Idle;</Single>
+            <Single Name="LineInfoPersistence" Type="string">f8e1c0ff-6d70-4673-839b-cf19b7dac6aa_Impl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">METHOD PUBLIC Enable
-VAR_IN_OUT
-    Demand : ST_AxisDemand;
-END_VAR</Single>
-            <Single Name="LineInfoPersistence" Type="string">7d1c8a1d-3618-4438-bc9a-beb5d0883649_Decl_LineIds</Single>
+            <Single Name="TextBlobForSerialisation" Type="string">METHOD PUBLIC Enable</Single>
+            <Single Name="LineInfoPersistence" Type="string">f8e1c0ff-6d70-4673-839b-cf19b7dac6aa_Decl_LineIds</Single>
           </Single>
         </Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
       <Array Name="Path" Type="string">
-        <Single Type="string">FB_AxisControl</Single>
+        <Single Type="string">AxisCtrl</Single>
       </Array>
       <Single Name="Index" Type="int">-1</Single>
     </Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">d96350cf-aa49-479f-897b-fbd30196df4a</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+        <Single Name="Guid" Type="System.Guid">65815822-b25f-490d-a7bc-f688df861802</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
         <Single Name="Name" Type="string">Home</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
@@ -763,41 +813,76 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577016752464</Single>
+        <Single Name="Timestamp" Type="long">639317294144796890</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">Demand.Position := ReferencePosition;
-Demand.CommandId := NextId(CurrentId := Demand.CommandId);
-Demand.Mode := E_AxisMode.Home;</Single>
-            <Single Name="LineInfoPersistence" Type="string">d96350cf-aa49-479f-897b-fbd30196df4a_Impl_LineIds</Single>
+            <Single Name="TextBlobForSerialisation" Type="string">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+boundData.Desired.Position := ReferencePosition;
+boundData.Desired.CommandId := NextId(CurrentId := boundData.Desired.CommandId);
+boundData.Desired.Mode := AxisMode.Home;</Single>
+            <Single Name="LineInfoPersistence" Type="string">65815822-b25f-490d-a7bc-f688df861802_Impl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
             <Single Name="TextBlobForSerialisation" Type="string">METHOD PUBLIC Home
-VAR_IN_OUT
-    Demand : ST_AxisDemand;
-END_VAR
 VAR_INPUT
     ReferencePosition : LREAL;
 END_VAR</Single>
-            <Single Name="LineInfoPersistence" Type="string">d96350cf-aa49-479f-897b-fbd30196df4a_Decl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">65815822-b25f-490d-a7bc-f688df861802_Decl_LineIds</Single>
           </Single>
         </Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
       <Array Name="Path" Type="string">
-        <Single Type="string">FB_AxisControl</Single>
+        <Single Type="string">AxisCtrl</Single>
       </Array>
       <Single Name="Index" Type="int">-1</Single>
     </Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">31b477a7-a0d3-42cf-be9e-d9ef963c36d7</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+        <Single Name="Guid" Type="System.Guid">2e55ce5c-8519-442f-b1ad-8f8797888e6a</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
+        <Single Name="Name" Type="string">IsBound</Single>
+        <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
+        <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
+        <Array Name="EmbeddedTypeGuids" Type="System.Guid">
+          <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
+          <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
+        </Array>
+        <Single Name="Timestamp" Type="long">639317294145297631</Single>
+      </Single>
+      <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
+        <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">IsBound := __ISVALIDREF(boundAxis) AND __ISVALIDREF(boundData);</Single>
+            <Single Name="LineInfoPersistence" Type="string">2e55ce5c-8519-442f-b1ad-8f8797888e6a_Impl_LineIds</Single>
+          </Single>
+        </Single>
+        <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
+          <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
+            <Single Name="TextBlobForSerialisation" Type="string">METHOD PRIVATE IsBound : BOOL</Single>
+            <Single Name="LineInfoPersistence" Type="string">2e55ce5c-8519-442f-b1ad-8f8797888e6a_Decl_LineIds</Single>
+          </Single>
+        </Single>
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">AxisCtrl</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+    <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
+      <Single Name="IsRoot" Type="bool">False</Single>
+      <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
+        <Single Name="Guid" Type="System.Guid">139a7cf1-190e-437f-8219-9654b5402ce2</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
         <Single Name="Name" Type="string">Jog</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
@@ -805,50 +890,51 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577017192882</Single>
+        <Single Name="Timestamp" Type="long">639317294145792731</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">IF Forward &lt;&gt; Reverse THEN
-    Demand.Velocity := Speed;
+            <Single Name="TextBlobForSerialisation" Type="string">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+IF Forward &lt;&gt; Reverse THEN
+    boundData.Desired.Velocity := Speed;
     IF Forward THEN
-        Demand.Mode := E_AxisMode.JogForward;
+        boundData.Desired.Mode := AxisMode.JogForward;
     ELSE
-        Demand.Mode := E_AxisMode.JogReverse;
+        boundData.Desired.Mode := AxisMode.JogReverse;
     END_IF;
-ELSIF Demand.Mode = E_AxisMode.JogForward OR Demand.Mode = E_AxisMode.JogReverse THEN
-    Demand.Mode := E_AxisMode.Idle;
+ELSIF boundData.Desired.Mode = AxisMode.JogForward OR boundData.Desired.Mode = AxisMode.JogReverse THEN
+    boundData.Desired.Mode := AxisMode.Idle;
 END_IF;</Single>
-            <Single Name="LineInfoPersistence" Type="string">31b477a7-a0d3-42cf-be9e-d9ef963c36d7_Impl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">139a7cf1-190e-437f-8219-9654b5402ce2_Impl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
             <Single Name="TextBlobForSerialisation" Type="string">METHOD PUBLIC Jog
-VAR_IN_OUT
-    Demand : ST_AxisDemand;
-END_VAR
 VAR_INPUT
     Forward : BOOL;
     Reverse : BOOL;
     Speed   : LREAL; // Positive axis units/s.
 END_VAR</Single>
-            <Single Name="LineInfoPersistence" Type="string">31b477a7-a0d3-42cf-be9e-d9ef963c36d7_Decl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">139a7cf1-190e-437f-8219-9654b5402ce2_Decl_LineIds</Single>
           </Single>
         </Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
       <Array Name="Path" Type="string">
-        <Single Type="string">FB_AxisControl</Single>
+        <Single Type="string">AxisCtrl</Single>
       </Array>
       <Single Name="Index" Type="int">-1</Single>
     </Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">0e2ccea9-9662-424b-a271-68e5bf765c4e</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+        <Single Name="Guid" Type="System.Guid">d41baaa4-985a-40a2-8dfa-4244a061df17</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
         <Single Name="Name" Type="string">MoveAbsolute</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
@@ -856,43 +942,44 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577017617191</Single>
+        <Single Name="Timestamp" Type="long">639317294146282407</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">Demand.Position := Position;
-Demand.Velocity := Speed;
-Demand.CommandId := NextId(CurrentId := Demand.CommandId);
-Demand.Mode := E_AxisMode.Absolute;</Single>
-            <Single Name="LineInfoPersistence" Type="string">0e2ccea9-9662-424b-a271-68e5bf765c4e_Impl_LineIds</Single>
+            <Single Name="TextBlobForSerialisation" Type="string">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+boundData.Desired.Position := Position;
+boundData.Desired.Velocity := Speed;
+boundData.Desired.CommandId := NextId(CurrentId := boundData.Desired.CommandId);
+boundData.Desired.Mode := AxisMode.Absolute;</Single>
+            <Single Name="LineInfoPersistence" Type="string">d41baaa4-985a-40a2-8dfa-4244a061df17_Impl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
             <Single Name="TextBlobForSerialisation" Type="string">METHOD PUBLIC MoveAbsolute
-VAR_IN_OUT
-    Demand : ST_AxisDemand;
-END_VAR
 VAR_INPUT
     Position : LREAL;
     Speed    : LREAL;
 END_VAR</Single>
-            <Single Name="LineInfoPersistence" Type="string">0e2ccea9-9662-424b-a271-68e5bf765c4e_Decl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">d41baaa4-985a-40a2-8dfa-4244a061df17_Decl_LineIds</Single>
           </Single>
         </Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
       <Array Name="Path" Type="string">
-        <Single Type="string">FB_AxisControl</Single>
+        <Single Type="string">AxisCtrl</Single>
       </Array>
       <Single Name="Index" Type="int">-1</Single>
     </Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">a990d9ff-436c-4311-aa99-b336ffd1a963</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+        <Single Name="Guid" Type="System.Guid">79a7485b-4d38-47c8-b6bf-21026f5e2f9f</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
         <Single Name="Name" Type="string">MoveRelative</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
@@ -900,43 +987,44 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577018005877</Single>
+        <Single Name="Timestamp" Type="long">639317294146789924</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">Demand.Distance := Distance;
-Demand.Velocity := Speed;
-Demand.CommandId := NextId(CurrentId := Demand.CommandId);
-Demand.Mode := E_AxisMode.Relative;</Single>
-            <Single Name="LineInfoPersistence" Type="string">a990d9ff-436c-4311-aa99-b336ffd1a963_Impl_LineIds</Single>
+            <Single Name="TextBlobForSerialisation" Type="string">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+boundData.Desired.Distance := Distance;
+boundData.Desired.Velocity := Speed;
+boundData.Desired.CommandId := NextId(CurrentId := boundData.Desired.CommandId);
+boundData.Desired.Mode := AxisMode.Relative;</Single>
+            <Single Name="LineInfoPersistence" Type="string">79a7485b-4d38-47c8-b6bf-21026f5e2f9f_Impl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
             <Single Name="TextBlobForSerialisation" Type="string">METHOD PUBLIC MoveRelative
-VAR_IN_OUT
-    Demand : ST_AxisDemand;
-END_VAR
 VAR_INPUT
     Distance : LREAL;
     Speed    : LREAL;
 END_VAR</Single>
-            <Single Name="LineInfoPersistence" Type="string">a990d9ff-436c-4311-aa99-b336ffd1a963_Decl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">79a7485b-4d38-47c8-b6bf-21026f5e2f9f_Decl_LineIds</Single>
           </Single>
         </Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
       <Array Name="Path" Type="string">
-        <Single Type="string">FB_AxisControl</Single>
+        <Single Type="string">AxisCtrl</Single>
       </Array>
       <Single Name="Index" Type="int">-1</Single>
     </Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">5deb2d90-796e-4529-a3c1-76c687dbec88</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+        <Single Name="Guid" Type="System.Guid">5fd62067-41f8-4372-a8fb-f8abe0a06ac0</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
         <Single Name="Name" Type="string">NextId</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
@@ -944,7 +1032,7 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577018388372</Single>
+        <Single Name="Timestamp" Type="long">639317294147292926</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
@@ -954,7 +1042,7 @@ END_VAR</Single>
 ELSE
     NextId := CurrentId + 1;
 END_IF;</Single>
-            <Single Name="LineInfoPersistence" Type="string">5deb2d90-796e-4529-a3c1-76c687dbec88_Impl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">5fd62067-41f8-4372-a8fb-f8abe0a06ac0_Impl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
@@ -963,21 +1051,21 @@ END_IF;</Single>
 VAR_INPUT
     CurrentId : UDINT;
 END_VAR</Single>
-            <Single Name="LineInfoPersistence" Type="string">5deb2d90-796e-4529-a3c1-76c687dbec88_Decl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">5fd62067-41f8-4372-a8fb-f8abe0a06ac0_Decl_LineIds</Single>
           </Single>
         </Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
       <Array Name="Path" Type="string">
-        <Single Type="string">FB_AxisControl</Single>
+        <Single Type="string">AxisCtrl</Single>
       </Array>
       <Single Name="Index" Type="int">-1</Single>
     </Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">272a123e-dfb5-4149-9d6d-f52c39cb311e</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+        <Single Name="Guid" Type="System.Guid">bde7b5f3-5ce8-4e87-b5be-6f18b881c701</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
         <Single Name="Name" Type="string">ResetFault</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
@@ -985,39 +1073,40 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577018779420</Single>
+        <Single Name="Timestamp" Type="long">639317294147805034</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">IF eState = E_AxisState.Faulted THEN
-    Demand.Mode := E_AxisMode.Idle;
-    Demand.ResetId := NextId(CurrentId := Demand.ResetId);
+            <Single Name="TextBlobForSerialisation" Type="string">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+IF state = AxisState.Faulted THEN
+    boundData.Desired.Mode := AxisMode.Idle;
+    boundData.Desired.ResetId := NextId(CurrentId := boundData.Desired.ResetId);
 END_IF;</Single>
-            <Single Name="LineInfoPersistence" Type="string">272a123e-dfb5-4149-9d6d-f52c39cb311e_Impl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">bde7b5f3-5ce8-4e87-b5be-6f18b881c701_Impl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">METHOD PUBLIC ResetFault
-VAR_IN_OUT
-    Demand : ST_AxisDemand;
-END_VAR</Single>
-            <Single Name="LineInfoPersistence" Type="string">272a123e-dfb5-4149-9d6d-f52c39cb311e_Decl_LineIds</Single>
+            <Single Name="TextBlobForSerialisation" Type="string">METHOD PUBLIC ResetFault</Single>
+            <Single Name="LineInfoPersistence" Type="string">bde7b5f3-5ce8-4e87-b5be-6f18b881c701_Decl_LineIds</Single>
           </Single>
         </Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
       <Array Name="Path" Type="string">
-        <Single Type="string">FB_AxisControl</Single>
+        <Single Type="string">AxisCtrl</Single>
       </Array>
       <Single Name="Index" Type="int">-1</Single>
     </Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">740d6b88-aaa0-4751-b03a-bc5268c4d33b</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+        <Single Name="Guid" Type="System.Guid">330a0799-9a0c-4fd6-a5e5-b329a87c8317</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
         <Single Name="Name" Type="string">Start</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
@@ -1025,40 +1114,41 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577019253065</Single>
+        <Single Name="Timestamp" Type="long">639317294148311957</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">Demand.Velocity := Speed;
-Demand.Mode := E_AxisMode.Velocity;</Single>
-            <Single Name="LineInfoPersistence" Type="string">740d6b88-aaa0-4751-b03a-bc5268c4d33b_Impl_LineIds</Single>
+            <Single Name="TextBlobForSerialisation" Type="string">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+boundData.Desired.Velocity := Speed;
+boundData.Desired.Mode := AxisMode.Velocity;</Single>
+            <Single Name="LineInfoPersistence" Type="string">330a0799-9a0c-4fd6-a5e5-b329a87c8317_Impl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
             <Single Name="TextBlobForSerialisation" Type="string">METHOD PUBLIC Start
-VAR_IN_OUT
-    Demand : ST_AxisDemand;
-END_VAR
 VAR_INPUT
     Speed : LREAL; // Signed axis units/s.
 END_VAR</Single>
-            <Single Name="LineInfoPersistence" Type="string">740d6b88-aaa0-4751-b03a-bc5268c4d33b_Decl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">330a0799-9a0c-4fd6-a5e5-b329a87c8317_Decl_LineIds</Single>
           </Single>
         </Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
       <Array Name="Path" Type="string">
-        <Single Type="string">FB_AxisControl</Single>
+        <Single Type="string">AxisCtrl</Single>
       </Array>
       <Single Name="Index" Type="int">-1</Single>
     </Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">74247965-9fe7-4a46-8615-589135d5695b</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+        <Single Name="Guid" Type="System.Guid">38745e9c-96ef-4d7f-9268-939658684a07</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
         <Single Name="Name" Type="string">Stop</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
@@ -1066,38 +1156,39 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577019685323</Single>
+        <Single Name="Timestamp" Type="long">639317294148767303</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">IF Demand.Mode &lt;&gt; E_AxisMode.Disabled THEN
-    Demand.Mode := E_AxisMode.Idle;
+            <Single Name="TextBlobForSerialisation" Type="string">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+IF boundData.Desired.Mode &lt;&gt; AxisMode.Disabled THEN
+    boundData.Desired.Mode := AxisMode.Idle;
 END_IF;</Single>
-            <Single Name="LineInfoPersistence" Type="string">74247965-9fe7-4a46-8615-589135d5695b_Impl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">38745e9c-96ef-4d7f-9268-939658684a07_Impl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">METHOD PUBLIC Stop
-VAR_IN_OUT
-    Demand : ST_AxisDemand;
-END_VAR</Single>
-            <Single Name="LineInfoPersistence" Type="string">74247965-9fe7-4a46-8615-589135d5695b_Decl_LineIds</Single>
+            <Single Name="TextBlobForSerialisation" Type="string">METHOD PUBLIC Stop</Single>
+            <Single Name="LineInfoPersistence" Type="string">38745e9c-96ef-4d7f-9268-939658684a07_Decl_LineIds</Single>
           </Single>
         </Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
       <Array Name="Path" Type="string">
-        <Single Type="string">FB_AxisControl</Single>
+        <Single Type="string">AxisCtrl</Single>
       </Array>
       <Single Name="Index" Type="int">-1</Single>
     </Single>
     <Single Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}" Method="IArchivable">
       <Single Name="IsRoot" Type="bool">False</Single>
       <Single Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}" Method="IArchivable">
-        <Single Name="Guid" Type="System.Guid">506993bd-46f7-4842-a0d4-7e0145d87a7f</Single>
-        <Single Name="ParentGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+        <Single Name="Guid" Type="System.Guid">8d298153-d183-4ff5-a4dc-9e3e1a457d2f</Single>
+        <Single Name="ParentGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
         <Single Name="Name" Type="string">Trip</Single>
         <Dictionary Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" Name="Properties" />
         <Single Name="TypeGuid" Type="System.Guid">f8a58466-d7f6-439f-bbb8-d4600e41d099</Single>
@@ -1105,45 +1196,45 @@ END_VAR</Single>
           <Single Type="System.Guid">a9ed5b7e-75c5-4651-af16-d2c27e98cb94</Single>
           <Single Type="System.Guid">3b83b776-fb25-43b8-99f2-3c507c9143fc</Single>
         </Array>
-        <Single Name="Timestamp" Type="long">639316577020053304</Single>
+        <Single Name="Timestamp" Type="long">639317294149260052</Single>
       </Single>
       <Single Name="Object" Type="{f8a58466-d7f6-439f-bbb8-d4600e41d099}" Method="IArchivable">
         <Single Name="Implementation" Type="{3b83b776-fb25-43b8-99f2-3c507c9143fc}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
-            <Single Name="TextBlobForSerialisation" Type="string">IF eFault = E_AxisFault.None THEN
-    eFault := Source;
-    eError := Code;
+            <Single Name="TextBlobForSerialisation" Type="string">IF fault = AxisFault.None THEN
+    fault := Source;
+    errorId := Code;
 END_IF;
-bRequireIdle := TRUE;
-IF eResult = E_AxisResult.Running OR eState = E_AxisState.Stopping THEN
-    eResult := E_AxisResult.Failed;
+requireIdle := TRUE;
+IF result = AxisResult.Running OR state = AxisState.Stopping THEN
+    result := AxisResult.Failed;
 END_IF;
 
-IF bForcePowerOff OR (fbStatus.Valid AND fbStatus.ErrorStop) THEN
-    eState := E_AxisState.Faulted;
-ELSIF eState = E_AxisState.Executing AND fbPower.Status THEN
-    bStopReleased := FALSE;
-    eState := E_AxisState.Stopping;
-ELSIF eState &lt;&gt; E_AxisState.Stopping THEN
-    eState := E_AxisState.Faulted;
+IF forcePowerOff OR (readStatus.Valid AND readStatus.ErrorStop) THEN
+    state := AxisState.Faulted;
+ELSIF state = AxisState.Executing AND powerControl.Status THEN
+    stopReleased := FALSE;
+    state := AxisState.Stopping;
+ELSIF state &lt;&gt; AxisState.Stopping THEN
+    state := AxisState.Faulted;
 END_IF;</Single>
-            <Single Name="LineInfoPersistence" Type="string">506993bd-46f7-4842-a0d4-7e0145d87a7f_Impl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">8d298153-d183-4ff5-a4dc-9e3e1a457d2f_Impl_LineIds</Single>
           </Single>
         </Single>
         <Single Name="Interface" Type="{a9ed5b7e-75c5-4651-af16-d2c27e98cb94}" Method="IArchivable">
           <Single Name="TextDocument" Type="{f3878285-8e4f-490b-bb1b-9acbb7eb04db}" Method="IArchivable">
             <Single Name="TextBlobForSerialisation" Type="string">METHOD PRIVATE Trip
 VAR_INPUT
-    Source : E_AxisFault;
+    Source : AxisFault;
     Code   : SMC_ERROR;
 END_VAR</Single>
-            <Single Name="LineInfoPersistence" Type="string">506993bd-46f7-4842-a0d4-7e0145d87a7f_Decl_LineIds</Single>
+            <Single Name="LineInfoPersistence" Type="string">8d298153-d183-4ff5-a4dc-9e3e1a457d2f_Decl_LineIds</Single>
           </Single>
         </Single>
       </Single>
-      <Single Name="ParentSVNodeGuid" Type="System.Guid">e4d8414b-0c82-4fc8-8b10-887278727181</Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">3ba934f2-db18-4c22-b587-c1df9acf5e95</Single>
       <Array Name="Path" Type="string">
-        <Single Type="string">FB_AxisControl</Single>
+        <Single Type="string">AxisCtrl</Single>
       </Array>
       <Single Name="Index" Type="int">-1</Single>
     </Single>

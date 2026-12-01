@@ -1,7 +1,7 @@
-TYPE ST_AxisActual :
+TYPE AxisActual :
 STRUCT
-    State              : E_AxisState;
-    ActiveMode         : E_AxisMode; // Last selected motion while Executing or Stopping.
+    State              : AxisState;
+    ActiveMode         : AxisMode; // Last selected motion while Executing or Stopping.
     Ready              : BOOL; // A new move can be accepted from standstill.
     RearmRequired      : BOOL; // Observe Idle after fault acknowledgement to rearm motion.
     PowerReady         : BOOL; // MC_Power.Status
@@ -20,10 +20,10 @@ STRUCT
     VelocityValid      : BOOL;
     Velocity           : LREAL;
     AtVelocity         : BOOL; // Target velocity reached for this continuous command.
-    LastMode           : E_AxisMode;
+    LastMode           : AxisMode;
     LastCommandId      : UDINT; // Accepted finite command ID, or zero for continuous motion.
-    Result             : E_AxisResult;
-    Fault              : E_AxisFault; // First fault remains latched until acknowledgement.
+    Result             : AxisResult;
+    Fault              : AxisFault; // First fault remains latched until acknowledgement.
     ErrorId            : SMC_ERROR; // PLCopen block error associated with Fault, if available.
     StopErrorId        : SMC_ERROR; // Additional error if the controlled stop failed.
     ResetErrorId       : SMC_ERROR; // Additional error if the most recent MC_Reset failed.

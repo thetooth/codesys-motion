@@ -1,6 +1,6 @@
-TYPE ST_AxisDemand :
+TYPE AxisDemand :
 STRUCT
-    Mode      : E_AxisMode := E_AxisMode.Disabled;
+    Mode      : AxisMode := AxisMode.Disabled;
     Velocity  : LREAL; // Signed for Velocity. Positive magnitude for jog and position moves.
     Position  : LREAL; // Home reference or absolute target, in axis units.
     Distance  : LREAL; // Signed relative distance, in axis units.
