@@ -5,8 +5,6 @@ VAR_INPUT
     Speed   : LREAL; // Positive axis units/s.
 END_VAR
 
-// IMPLEMENTATION
-
 IF NOT IsBound() THEN
     RETURN;
 END_IF;
@@ -21,3 +19,4 @@ IF Forward <> Reverse THEN
 ELSIF boundData.Desired.Mode = AxisMode.JogForward OR boundData.Desired.Mode = AxisMode.JogReverse THEN
     boundData.Desired.Mode := AxisMode.Idle;
 END_IF;
+END_METHOD

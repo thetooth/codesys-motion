@@ -4,8 +4,6 @@ VAR_IN_OUT
     Data : AxisData;
 END_VAR
 
-// IMPLEMENTATION
-
 Bind := FALSE;
 IF NOT bindingSet THEN
     boundAxis REF= Axis;
@@ -15,3 +13,4 @@ IF NOT bindingSet THEN
 ELSIF IsBound() THEN
     Bind := (ADR(boundAxis) = ADR(Axis)) AND (ADR(boundData) = ADR(Data));
 END_IF;
+END_METHOD

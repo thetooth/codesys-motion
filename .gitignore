@@ -1,0 +1,10 @@
+__pycache__/
+.library-cache/
+.verification/
+*.fbsws.user
+*.project
+*.project~
+*.compileinfo
+*.precompilecache
+*.opt
+dist/*_AxisControl.xml

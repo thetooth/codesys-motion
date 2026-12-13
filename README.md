@@ -6,7 +6,31 @@ This is a fairly common thing in complex machines where you don't want to deal w
 
 ## Usage
 
-Select the application in the device tree, then import [AxisControl.export](AxisControl.export) with **Project â†’ Import** in CODESYS 3.5. Select the DUTs and function block. Enable SoftMotion on the controller so the `SM3_Basic` library and its dependencies are available. The wrapper accepts a configured SoftMotion axis of type `AXIS_REF_SM3`. [CODESYS import instructions](https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_project_export_import.html) Â· [Enable SoftMotion](https://content.helpme-codesys.com/en/CODESYS%20SoftMotion/_sm_cmd_enable_softmotion.html)
+Enable SoftMotion on the controller and configure an axis of type `AXIS_REF_SM3`. The library uses `SM3_Basic` 4.20.0.0 from the SoftMotion package. [Enable SoftMotion](https://content.helpme-codesys.com/en/CODESYS%20SoftMotion/_sm_cmd_enable_softmotion.html)
+
+### Add AxisControl with an agent
+
+1. Open the target project in CODESYS Development System 3.5. With the CODESYS Development System MCP Server add-on installed, choose **Tools → Enable MCP Server**, then **Tools → Configure MCP Client**. Use the bridge path shown there to connect your agent's MCP client. [Enable MCP Server](https://content.helpme-codesys.com/en/CODESYS%20Development%20System%20MCP%20Server/_idemcp_cmd_enable_mcp_server.html) · [Configure MCP Client](https://content.helpme-codesys.com/en/CODESYS%20Development%20System%20MCP%20Server/_idemcp_cmd_configure_mcp_client.html)
+2. Give the agent access to this repository and point it to the [AxisControl MCP skill](skills/codesys-axiscontrol/SKILL.md) with a prompt like this.
+
+   > Read `skills/codesys-axiscontrol/SKILL.md` in this repository. Use the CODESYS MCP server to add AxisControl as editable source to the `Application` application in my open project. Check that it compiles offline. Leave axis wiring and deployment for later.
+
+The agent creates `AxisControl/Types` and adds the editable function block and its methods. To also wire up an instance, name the configured axis and its motion task and tell the agent which program owns the commands.
+
+### CODESYS 4
+
+1. Open your project's workspace and locate the application folder ending in `.iecapp`.
+2. From [AxisControl.fbslib](AxisControl.fbslib), copy `AxisCtrl.fb.st`, the entire `AxisCtrl.fb.st^` folder, and the `Types` folder into that application folder. Keep the method folder beside the function block file and keep its trailing caret. The objects appear in the workspace as editable application sources. [CODESYS workspace file types](https://content.helpme-codesys.com/en/CODESYS%204/_c4_workspaces_and_file_types.html)
+3. In the application's `Libraries.json`, make sure `SM3_Basic` is available with unqualified access. The [source library's Libraries.json](AxisControl.fbslib/Libraries.json) shows the reference. If the resolver reports missing placeholders, merge the applicable entries from its `placeholderOverrides` into the application's file and resolve again. Keep your application's existing library references and device-specific resolutions.
+
+### CODESYS 3.5
+
+1. In the device tree, select the application that owns the axis.
+2. Under **Tools → Options → PLCopenXML**, enable **Import folder structure**. [CODESYS PLCopen XML options](https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_dlg_options_plcopenxml.html)
+3. Choose **Project → Import PLCopenXML** and open [AxisControl.xml](dist/AxisControl.xml). Select all objects and import them. The import creates an `AxisControl` folder under the application, with the data types in `Types` and the methods under `AxisCtrl`. [CODESYS PLCopen XML import](https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_cmd_import_plcopenxml.html)
+4. If you add `SM3_Basic` manually, open its **Properties** in the Library Manager and clear **Allow only qualified access to all identifiers**. The imported source uses SoftMotion identifiers such as `MC_Power` directly. [CODESYS library properties](https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_cmd_library_properties.html)
+
+### Using the application objects
 
 Create one `AxisData` and one `AxisCtrl` for each axis. Keep both non-retained and call the FB once per scan from the axis's motion task, including while stopped or faulted. Call `Bind(Axis := ..., Data := ...)` before issuing commands. The first call binds the pair. Calling `Bind` again with the same pair returns `TRUE` and preserves the controller state. A different axis or DUT returns `FALSE` and leaves the original binding in use. Before binding, command methods and the cyclic call return immediately. Route commands through a single owner in that task and give the FB exclusive control of the axis's motion and power blocks.
 
@@ -230,6 +254,8 @@ Changing the active motion mode, changing continuous speed or submitting a new f
 
 `Actual` reports the wrapper state separately from PLCopen axis feedback. Check `StatusValid`, `PositionValid`, `VelocityValid` and `DriveErrorValid` before using the corresponding values. `Fault` and `ErrorId` preserve the first failure, with separate stop and reset error codes. Power is withdrawn if the controlled stop errors or power readiness is lost during motion. After acknowledgement, keep the demand in `Idle` until `Actual.Ready` is true, then issue a fresh motion request. The stop and disable commands are for process control. Machine safety functions must be handled by the machine's safety system. [CODESYS MC_Reset behavior](https://content.helpme-codesys.com/en/libs/SM3_Basic/Current/SM3_Basic/POUs/AdministrativeConfiguration/MC_Reset.html)
 
-The editable declarations and implementations are in [src](src). To regenerate the native export, start CODESYS with `--noUI` and `--runscript` pointing to the full path of `tools/export_axis_control.py`. [CODESYS scripting command line](https://content.helpme-codesys.com/en/CODESYS%20Scripting/_cds_starting_script_via_command_line.html)
+## Regenerate the CODESYS 3 XML
 
-Pass `--scriptargs:'--prefix Acme'` to generate `Acme_AxisControl.export` with names such as `Acme_AxisCtrl` and `Acme_AxisData`. Import that file and use the prefixed FB and DUT names in your declarations.
+The [CODESYS 4 workspace](codesys-motion.fbsws) contains the source used to generate the XML. To regenerate it after editing that source, start CODESYS 3 with the Scripting add-on and pass `--noUI` and `--runscript` pointing to the full path of [tools/export_axis_control.py](tools/export_axis_control.py). The script writes `dist/AxisControl.xml`. [CODESYS scripting command line](https://content.helpme-codesys.com/en/CODESYS%20Scripting/_cds_starting_script_via_command_line.html)
+
+To generate distinct object names, pass `--scriptargs:'--prefix Acme'`. Import `dist/Acme_AxisControl.xml` to create an `Acme_AxisControl` folder and use names such as `Acme_AxisCtrl` and `Acme_AxisData` in your application.

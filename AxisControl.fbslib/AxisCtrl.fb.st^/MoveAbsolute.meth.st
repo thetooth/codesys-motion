@@ -1,16 +1,15 @@
-METHOD PUBLIC MoveRelative
+METHOD PUBLIC MoveAbsolute
 VAR_INPUT
-    Distance : LREAL;
+    Position : LREAL;
     Speed    : LREAL;
 END_VAR
-
-// IMPLEMENTATION
 
 IF NOT IsBound() THEN
     RETURN;
 END_IF;
 
-boundData.Desired.Distance := Distance;
+boundData.Desired.Position := Position;
 boundData.Desired.Velocity := Speed;
 boundData.Desired.CommandId := NextId(CurrentId := boundData.Desired.CommandId);
-boundData.Desired.Mode := AxisMode.Relative;
+boundData.Desired.Mode := AxisMode.Absolute;
+END_METHOD

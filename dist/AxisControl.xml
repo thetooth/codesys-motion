@@ -1,0 +1,1851 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP22 Patch 6" creationDateTime="2026-12-13T11:49:28.3698919" />
+  <contentHeader name="AxisControl-52a315ef1dfd4a56978709895d5bfebf.project" modificationDateTime="1601-01-01T10:30:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes>
+      <dataType name="AxisActual">
+        <baseType>
+          <struct>
+            <variable name="State">
+              <type>
+                <derived name="AxisState" />
+              </type>
+            </variable>
+            <variable name="ActiveMode">
+              <type>
+                <derived name="AxisMode" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Last selected motion while Executing or Stopping.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Ready">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> A new move can be accepted from standstill.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="RearmRequired">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Observe Idle after fault acknowledgement to rearm motion.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="PowerReady">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> MC_Power.Status</xhtml>
+              </documentation>
+            </variable>
+            <variable name="RegulatorOn">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Actual power-stage feedback.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="StatusValid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Disabled">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Standstill">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="ErrorStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Stopping">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Homing">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="DiscreteMotion">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="ContinuousMotion">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="SynchronizedMotion">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="PositionValid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Position">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="VelocityValid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="Velocity">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="AtVelocity">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Target velocity reached for this continuous command.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="LastMode">
+              <type>
+                <derived name="AxisMode" />
+              </type>
+            </variable>
+            <variable name="LastCommandId">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Accepted finite command ID, or zero for continuous motion.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Result">
+              <type>
+                <derived name="AxisResult" />
+              </type>
+            </variable>
+            <variable name="Fault">
+              <type>
+                <derived name="AxisFault" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> First fault remains latched until acknowledgement.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="ErrorId">
+              <type>
+                <derived name="SMC_ERROR" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> PLCopen block error associated with Fault, if available.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="StopErrorId">
+              <type>
+                <derived name="SMC_ERROR" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Additional error if the controlled stop failed.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="ResetErrorId">
+              <type>
+                <derived name="SMC_ERROR" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Additional error if the most recent MC_Reset failed.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="DriveErrorValid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="DriveError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="DriveErrorId">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="SoftwareLimit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE AxisActual :
+STRUCT
+    State              : AxisState;
+    ActiveMode         : AxisMode; // Last selected motion while Executing or Stopping.
+    Ready              : BOOL; // A new move can be accepted from standstill.
+    RearmRequired      : BOOL; // Observe Idle after fault acknowledgement to rearm motion.
+    PowerReady         : BOOL; // MC_Power.Status
+    RegulatorOn        : BOOL; // Actual power-stage feedback.
+    StatusValid        : BOOL;
+    Disabled           : BOOL;
+    Standstill         : BOOL;
+    ErrorStop          : BOOL;
+    Stopping           : BOOL;
+    Homing             : BOOL;
+    DiscreteMotion     : BOOL;
+    ContinuousMotion   : BOOL;
+    SynchronizedMotion : BOOL;
+    PositionValid      : BOOL;
+    Position           : LREAL;
+    VelocityValid      : BOOL;
+    Velocity           : LREAL;
+    AtVelocity         : BOOL; // Target velocity reached for this continuous command.
+    LastMode           : AxisMode;
+    LastCommandId      : UDINT; // Accepted finite command ID, or zero for continuous motion.
+    Result             : AxisResult;
+    Fault              : AxisFault; // First fault remains latched until acknowledgement.
+    ErrorId            : SMC_ERROR; // PLCopen block error associated with Fault, if available.
+    StopErrorId        : SMC_ERROR; // Additional error if the controlled stop failed.
+    ResetErrorId       : SMC_ERROR; // Additional error if the most recent MC_Reset failed.
+    DriveErrorValid    : BOOL;
+    DriveError         : BOOL;
+    DriveErrorId       : DWORD;
+    SoftwareLimit      : BOOL;
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>21c82bf5-22e6-4c03-99c0-2517b2e5c1c4</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="AxisData">
+        <baseType>
+          <struct>
+            <variable name="Desired">
+              <type>
+                <derived name="AxisDemand" />
+              </type>
+            </variable>
+            <variable name="Actual">
+              <type>
+                <derived name="AxisActual" />
+              </type>
+            </variable>
+            <variable name="MotionDynamics">
+              <type>
+                <derived name="AxisDynamics" />
+              </type>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE AxisData :
+STRUCT
+    Desired        : AxisDemand;
+    Actual         : AxisActual;
+    MotionDynamics : AxisDynamics;
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>7cc9335c-8495-4df0-8193-875ab357d851</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="AxisDemand">
+        <baseType>
+          <struct>
+            <variable name="Mode">
+              <type>
+                <derived name="AxisMode" />
+              </type>
+              <initialValue>
+                <simpleValue value="AxisMode.Disabled" />
+              </initialValue>
+            </variable>
+            <variable name="Velocity">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Signed for Velocity. Positive magnitude for jog and position moves.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Position">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Home reference or absolute target, in axis units.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Distance">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Signed relative distance, in axis units.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="CommandId">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> New nonzero ID for each Home, Absolute or Relative request.</xhtml>
+              </documentation>
+            </variable>
+            <variable name="ResetId">
+              <type>
+                <UDINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Change this ID to explicitly acknowledge the current fault.</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE AxisDemand :
+STRUCT
+    Mode      : AxisMode := AxisMode.Disabled;
+    Velocity  : LREAL; // Signed for Velocity. Positive magnitude for jog and position moves.
+    Position  : LREAL; // Home reference or absolute target, in axis units.
+    Distance  : LREAL; // Signed relative distance, in axis units.
+    CommandId : UDINT; // New nonzero ID for each Home, Absolute or Relative request.
+    ResetId   : UDINT; // Change this ID to explicitly acknowledge the current fault.
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>af96e1e8-2fdd-48e1-84dc-08d03111d513</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="AxisDynamics">
+        <baseType>
+          <struct>
+            <variable name="Acceleration">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Axis units/s²</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Deceleration">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Axis units/s²</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Jerk">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Axis units/s³</xhtml>
+              </documentation>
+            </variable>
+            <variable name="StopDeceleration">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Axis units/s²</xhtml>
+              </documentation>
+            </variable>
+            <variable name="StopJerk">
+              <type>
+                <LREAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Axis units/s³</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE AxisDynamics :
+STRUCT
+    Acceleration     : LREAL; // Axis units/s²
+    Deceleration     : LREAL; // Axis units/s²
+    Jerk             : LREAL; // Axis units/s³
+    StopDeceleration : LREAL; // Axis units/s²
+    StopJerk         : LREAL; // Axis units/s³
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>5de074b5-51c6-4842-a8ff-41aa534493ba</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="AxisFault">
+        <baseType>
+          <enum>
+            <values>
+              <value name="None" />
+              <value name="AxisErrorStop" />
+              <value name="Power" />
+              <value name="ReadStatus" />
+              <value name="InvalidRequest" />
+              <value name="Motion" />
+              <value name="UnexpectedAbort" />
+              <value name="Stop" />
+              <value name="PowerLost" />
+            </values>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE AxisFault :
+(
+    None,
+    AxisErrorStop,
+    Power,
+    ReadStatus,
+    InvalidRequest,
+    Motion,
+    UnexpectedAbort,
+    Stop,
+    PowerLost
+);
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>98d13e10-c574-4c4a-8068-8c03a2a3651b</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="AxisMode">
+        <baseType>
+          <enum>
+            <values>
+              <value name="Disabled" />
+              <value name="Idle" />
+              <value name="Velocity" />
+              <value name="JogForward" />
+              <value name="JogReverse" />
+              <value name="Home" />
+              <value name="Absolute" />
+              <value name="Relative" />
+            </values>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE AxisMode :
+(
+    Disabled,
+    Idle,
+    Velocity,
+    JogForward,
+    JogReverse,
+    Home,
+    Absolute,
+    Relative
+);
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>58102c40-632a-4d15-82f5-360d7df876c0</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="AxisResult">
+        <baseType>
+          <enum>
+            <values>
+              <value name="None" />
+              <value name="Running" />
+              <value name="Done" />
+              <value name="Interrupted" />
+              <value name="Failed" />
+            </values>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE AxisResult :
+(
+    None,
+    Running,
+    Done,
+    Interrupted,
+    Failed
+);
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>e9233383-aac7-4aa8-8b7b-db34805b180a</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+      <dataType name="AxisState">
+        <baseType>
+          <enum>
+            <values>
+              <value name="Disabled" />
+              <value name="Enabling" />
+              <value name="Ready" />
+              <value name="Executing" />
+              <value name="Stopping" />
+              <value name="Faulted" />
+              <value name="Resetting" />
+              <value name="Disabling" />
+            </values>
+          </enum>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+            <Attributes>
+              <Attribute Name="qualified_only" Value="" />
+              <Attribute Name="strict" Value="" />
+            </Attributes>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">{attribute 'qualified_only'}
+{attribute 'strict'}
+TYPE AxisState :
+(
+    Disabled,
+    Enabling,
+    Ready,
+    Executing,
+    Stopping,
+    Faulted,
+    Resetting,
+    Disabling
+);
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>c0959352-30f7-4dbd-b08d-0579c7f0dcf4</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+    </dataTypes>
+    <pous>
+      <pou name="AxisCtrl" pouType="functionBlock">
+        <interface>
+          <localVars>
+            <variable name="boundAxis">
+              <type>
+                <derived name="REFERENCE TO AXIS_REF_SM3" />
+              </type>
+            </variable>
+            <variable name="boundData">
+              <type>
+                <derived name="REFERENCE TO AxisData" />
+              </type>
+            </variable>
+            <variable name="bindingSet">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="powerControl">
+              <type>
+                <derived name="MC_Power" />
+              </type>
+            </variable>
+            <variable name="readStatus">
+              <type>
+                <derived name="MC_ReadStatus" />
+              </type>
+            </variable>
+            <variable name="readPosition">
+              <type>
+                <derived name="MC_ReadActualPosition" />
+              </type>
+            </variable>
+            <variable name="readVelocity">
+              <type>
+                <derived name="MC_ReadActualVelocity" />
+              </type>
+            </variable>
+            <variable name="readAxisError">
+              <type>
+                <derived name="MC_ReadAxisError" />
+              </type>
+            </variable>
+            <variable name="homeAxis">
+              <type>
+                <derived name="MC_Home" />
+              </type>
+            </variable>
+            <variable name="absoluteMotion">
+              <type>
+                <derived name="MC_MoveAbsolute" />
+              </type>
+            </variable>
+            <variable name="relativeMotion">
+              <type>
+                <derived name="MC_MoveRelative" />
+              </type>
+            </variable>
+            <variable name="velocityMotion">
+              <type>
+                <derived name="MC_MoveVelocity" />
+              </type>
+            </variable>
+            <variable name="stopMotion">
+              <type>
+                <derived name="MC_Stop" />
+              </type>
+            </variable>
+            <variable name="resetAxis">
+              <type>
+                <derived name="MC_Reset" />
+              </type>
+            </variable>
+            <variable name="state">
+              <type>
+                <derived name="AxisState" />
+              </type>
+            </variable>
+            <variable name="fault">
+              <type>
+                <derived name="AxisFault" />
+              </type>
+            </variable>
+            <variable name="lastMode">
+              <type>
+                <derived name="AxisMode" />
+              </type>
+            </variable>
+            <variable name="result">
+              <type>
+                <derived name="AxisResult" />
+              </type>
+            </variable>
+            <variable name="errorId">
+              <type>
+                <derived name="SMC_ERROR" />
+              </type>
+            </variable>
+            <variable name="stopErrorId">
+              <type>
+                <derived name="SMC_ERROR" />
+              </type>
+            </variable>
+            <variable name="resetErrorId">
+              <type>
+                <derived name="SMC_ERROR" />
+              </type>
+            </variable>
+            <variable name="activeDemand">
+              <type>
+                <derived name="AxisDemand" />
+              </type>
+            </variable>
+            <variable name="activeDynamics">
+              <type>
+                <derived name="AxisDynamics" />
+              </type>
+            </variable>
+            <variable name="runVelocity">
+              <type>
+                <LREAL />
+              </type>
+            </variable>
+            <variable name="runDirection">
+              <type>
+                <derived name="MC_DIRECTION" />
+              </type>
+            </variable>
+            <variable name="lastFiniteCommandId">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="lastResetId">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="stopReleased">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="forcePowerOff">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="requireIdle">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="rearmMotion">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK AxisCtrl
+VAR
+    boundAxis           : REFERENCE TO AXIS_REF_SM3;
+    boundData           : REFERENCE TO AxisData;
+    bindingSet          : BOOL;
+
+    powerControl        : MC_Power;
+    readStatus          : MC_ReadStatus;
+    readPosition        : MC_ReadActualPosition;
+    readVelocity        : MC_ReadActualVelocity;
+    readAxisError       : MC_ReadAxisError;
+    homeAxis            : MC_Home;
+    absoluteMotion      : MC_MoveAbsolute;
+    relativeMotion      : MC_MoveRelative;
+    velocityMotion      : MC_MoveVelocity;
+    stopMotion          : MC_Stop;
+    resetAxis           : MC_Reset;
+
+    state               : AxisState;
+    fault               : AxisFault;
+    lastMode            : AxisMode;
+    result              : AxisResult;
+    errorId             : SMC_ERROR;
+    stopErrorId         : SMC_ERROR;
+    resetErrorId        : SMC_ERROR;
+    activeDemand        : AxisDemand;
+    activeDynamics      : AxisDynamics;
+    runVelocity         : LREAL;
+    runDirection        : MC_DIRECTION;
+    lastFiniteCommandId : UDINT;
+    lastResetId         : UDINT;
+    stopReleased        : BOOL;
+    forcePowerOff       : BOOL;
+    requireIdle         : BOOL;
+    rearmMotion         : BOOL;
+END_VAR
+VAR_TEMP
+    demand              : AxisDemand;
+    powerRequested      : BOOL;
+    resetRequested      : BOOL;
+    finiteMove          : BOOL;
+    continuousMove      : BOOL;
+    motionRequested     : BOOL;
+    executeHome         : BOOL;
+    executeAbsolute     : BOOL;
+    executeRelative     : BOOL;
+    executeVelocity     : BOOL;
+    executeStop         : BOOL;
+    executeReset        : BOOL;
+    moveDone            : BOOL;
+    moveAborted         : BOOL;
+    moveError           : BOOL;
+    moveErrorId         : SMC_ERROR;
+END_VAR</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+          <tempVars>
+            <variable name="demand">
+              <type>
+                <derived name="AxisDemand" />
+              </type>
+            </variable>
+            <variable name="powerRequested">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="resetRequested">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="finiteMove">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="continuousMove">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="motionRequested">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="executeHome">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="executeAbsolute">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="executeRelative">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="executeVelocity">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="executeStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="executeReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="moveDone">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="moveAborted">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="moveError">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="moveErrorId">
+              <type>
+                <derived name="SMC_ERROR" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK AxisCtrl
+VAR
+    boundAxis           : REFERENCE TO AXIS_REF_SM3;
+    boundData           : REFERENCE TO AxisData;
+    bindingSet          : BOOL;
+
+    powerControl        : MC_Power;
+    readStatus          : MC_ReadStatus;
+    readPosition        : MC_ReadActualPosition;
+    readVelocity        : MC_ReadActualVelocity;
+    readAxisError       : MC_ReadAxisError;
+    homeAxis            : MC_Home;
+    absoluteMotion      : MC_MoveAbsolute;
+    relativeMotion      : MC_MoveRelative;
+    velocityMotion      : MC_MoveVelocity;
+    stopMotion          : MC_Stop;
+    resetAxis           : MC_Reset;
+
+    state               : AxisState;
+    fault               : AxisFault;
+    lastMode            : AxisMode;
+    result              : AxisResult;
+    errorId             : SMC_ERROR;
+    stopErrorId         : SMC_ERROR;
+    resetErrorId        : SMC_ERROR;
+    activeDemand        : AxisDemand;
+    activeDynamics      : AxisDynamics;
+    runVelocity         : LREAL;
+    runDirection        : MC_DIRECTION;
+    lastFiniteCommandId : UDINT;
+    lastResetId         : UDINT;
+    stopReleased        : BOOL;
+    forcePowerOff       : BOOL;
+    requireIdle         : BOOL;
+    rearmMotion         : BOOL;
+END_VAR
+VAR_TEMP
+    demand              : AxisDemand;
+    powerRequested      : BOOL;
+    resetRequested      : BOOL;
+    finiteMove          : BOOL;
+    continuousMove      : BOOL;
+    motionRequested     : BOOL;
+    executeHome         : BOOL;
+    executeAbsolute     : BOOL;
+    executeRelative     : BOOL;
+    executeVelocity     : BOOL;
+    executeStop         : BOOL;
+    executeReset        : BOOL;
+    moveDone            : BOOL;
+    moveAborted         : BOOL;
+    moveError           : BOOL;
+    moveErrorId         : SMC_ERROR;
+END_VAR</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </tempVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+demand := boundData.Desired;
+executeReset := FALSE;
+moveDone := FALSE;
+moveAborted := FALSE;
+moveError := FALSE;
+resetRequested := demand.ResetId &lt;&gt; lastResetId;
+lastResetId := demand.ResetId;
+
+powerRequested := NOT forcePowerOff AND
+    (demand.Mode &lt;&gt; AxisMode.Disabled OR
+     state = AxisState.Executing OR state = AxisState.Stopping);
+powerControl(Axis := boundAxis, Enable := TRUE, bRegulatorOn := powerRequested, bDriveStart := powerRequested);
+readStatus(Axis := boundAxis, Enable := TRUE);
+readPosition(Axis := boundAxis, Enable := TRUE);
+readVelocity(Axis := boundAxis, Enable := TRUE);
+readAxisError(Axis := boundAxis, Enable := TRUE);
+
+finiteMove := demand.Mode = AxisMode.Home OR demand.Mode = AxisMode.Absolute OR
+    demand.Mode = AxisMode.Relative;
+continuousMove := demand.Mode = AxisMode.Velocity OR
+    demand.Mode = AxisMode.JogForward OR demand.Mode = AxisMode.JogReverse;
+motionRequested := continuousMove OR
+    (finiteMove AND demand.CommandId &lt;&gt; 0 AND demand.CommandId &lt;&gt; lastFiniteCommandId);
+
+// Read the physical axis before arming any motion block.
+IF state &lt;&gt; AxisState.Faulted AND state &lt;&gt; AxisState.Resetting THEN
+    IF readStatus.Valid AND readStatus.ErrorStop THEN
+        Trip(Source := AxisFault.AxisErrorStop, Code := SMC_ERROR.SMC_NO_ERROR);
+    ELSIF NOT powerControl.Status AND
+        (state = AxisState.Executing OR
+         (state = AxisState.Stopping AND NOT stopReleased)) THEN
+        forcePowerOff := TRUE;
+        Trip(Source := AxisFault.PowerLost, Code := SMC_ERROR.SMC_NO_ERROR);
+    ELSIF powerControl.Error THEN
+        Trip(Source := AxisFault.Power, Code := powerControl.ErrorID);
+    ELSIF readStatus.Error OR (NOT readStatus.Valid AND state = AxisState.Executing) THEN
+        Trip(Source := AxisFault.ReadStatus, Code := readStatus.ErrorID);
+    END_IF;
+END_IF;
+
+CASE state OF
+    AxisState.Disabled, AxisState.Disabling, AxisState.Enabling, AxisState.Ready:
+        IF NOT powerRequested THEN
+            IF readStatus.Valid AND readStatus.Disabled AND NOT powerControl.bRegulatorRealState THEN
+                state := AxisState.Disabled;
+            ELSE
+                state := AxisState.Disabling;
+            END_IF;
+        ELSIF powerControl.Status AND readStatus.Valid AND readStatus.StandStill THEN
+            state := AxisState.Ready;
+            IF demand.Mode = AxisMode.Idle THEN
+                requireIdle := FALSE;
+            END_IF;
+            IF motionRequested AND NOT requireIdle AND NOT rearmMotion THEN
+                IF NOT (boundData.MotionDynamics.StopDeceleration &gt; 0.0 AND
+                        boundData.MotionDynamics.StopJerk &gt; 0.0)
+                    OR (demand.Mode &lt;&gt; AxisMode.Home AND
+                        NOT (boundData.MotionDynamics.Acceleration &gt; 0.0 AND
+                             boundData.MotionDynamics.Deceleration &gt; 0.0 AND
+                             boundData.MotionDynamics.Jerk &gt; 0.0 AND
+                             (demand.Velocity &gt; 0.0 OR
+                              (demand.Mode = AxisMode.Velocity AND demand.Velocity &lt; 0.0)))) THEN
+                    Trip(Source := AxisFault.InvalidRequest, Code := SMC_ERROR.SMC_NO_ERROR);
+                ELSE
+                    activeDemand := demand;
+                    activeDynamics := boundData.MotionDynamics;
+                    runVelocity := ABS(demand.Velocity);
+                    runDirection := MC_DIRECTION.positive;
+                    IF demand.Mode = AxisMode.JogReverse OR demand.Velocity &lt; 0.0 THEN
+                        runDirection := MC_DIRECTION.negative;
+                    END_IF;
+                    lastMode := demand.Mode;
+                    IF finiteMove THEN
+                        lastFiniteCommandId := demand.CommandId;
+                    ELSE
+                        activeDemand.CommandId := 0;
+                    END_IF;
+                    result := AxisResult.Running;
+                    state := AxisState.Executing;
+                END_IF;
+            END_IF;
+        ELSE
+            state := AxisState.Enabling;
+        END_IF;
+
+    AxisState.Executing:
+        IF demand.Mode &lt;&gt; activeDemand.Mode OR
+            (finiteMove AND demand.CommandId &lt;&gt; activeDemand.CommandId) OR
+            (continuousMove AND demand.Velocity &lt;&gt; activeDemand.Velocity) THEN
+            result := AxisResult.Interrupted;
+            stopReleased := FALSE;
+            state := AxisState.Stopping;
+        END_IF;
+
+    AxisState.Stopping:
+        IF stopReleased AND readStatus.Valid AND readStatus.StandStill THEN
+            IF fault &lt;&gt; AxisFault.None THEN
+                state := AxisState.Faulted;
+            ELSE
+                // Select the next request on the following scan, after the stop is released.
+                state := AxisState.Ready;
+            END_IF;
+        END_IF;
+
+    AxisState.Faulted:
+        IF resetRequested AND demand.Mode = AxisMode.Idle AND readStatus.Valid THEN
+            resetErrorId := SMC_ERROR.SMC_NO_ERROR;
+            IF readStatus.ErrorStop THEN
+                state := AxisState.Resetting;
+                executeReset := TRUE;
+            ELSIF (readStatus.StandStill OR readStatus.Disabled) AND NOT powerControl.Error THEN
+                ClearFault();
+            END_IF;
+        END_IF;
+
+    AxisState.Resetting:
+        IF resetAxis.Error THEN
+            resetErrorId := resetAxis.ErrorID;
+            state := AxisState.Faulted;
+        ELSIF resetAxis.Done AND readStatus.Valid AND NOT readStatus.ErrorStop THEN
+            ClearFault();
+        ELSE
+            executeReset := TRUE;
+        END_IF;
+END_CASE;
+
+// All motion blocks are called every scan, including after interruption.
+rearmMotion := FALSE;
+executeHome := state = AxisState.Executing AND activeDemand.Mode = AxisMode.Home;
+executeAbsolute := state = AxisState.Executing AND activeDemand.Mode = AxisMode.Absolute;
+executeRelative := state = AxisState.Executing AND activeDemand.Mode = AxisMode.Relative;
+executeVelocity := state = AxisState.Executing AND NOT (executeHome OR executeAbsolute OR executeRelative);
+executeStop := state = AxisState.Stopping AND NOT stopReleased;
+
+homeAxis(Axis := boundAxis, Execute := executeHome, Position := activeDemand.Position);
+absoluteMotion(Axis := boundAxis, Execute := executeAbsolute, Position := activeDemand.Position,
+    Velocity := activeDemand.Velocity, Acceleration := activeDynamics.Acceleration,
+    Deceleration := activeDynamics.Deceleration, Jerk := activeDynamics.Jerk,
+    Direction := MC_DIRECTION.shortest, BufferMode := MC_BUFFER_MODE.Aborting);
+relativeMotion(Axis := boundAxis, Execute := executeRelative, Distance := activeDemand.Distance,
+    Velocity := activeDemand.Velocity, Acceleration := activeDynamics.Acceleration,
+    Deceleration := activeDynamics.Deceleration, Jerk := activeDynamics.Jerk,
+    BufferMode := MC_BUFFER_MODE.Aborting);
+velocityMotion(Axis := boundAxis, Execute := executeVelocity, Velocity := runVelocity,
+    Acceleration := activeDynamics.Acceleration, Deceleration := activeDynamics.Deceleration,
+    Jerk := activeDynamics.Jerk, Direction := runDirection, BufferMode := MC_BUFFER_MODE.Aborting);
+stopMotion(Axis := boundAxis, Execute := executeStop, Deceleration := activeDynamics.StopDeceleration,
+    Jerk := activeDynamics.StopJerk);
+resetAxis(Axis := boundAxis, Execute := executeReset);
+
+// Inspect only the block which owned this scan. CommandAborted from a planned stop is expected.
+IF executeHome THEN
+    moveDone := homeAxis.Done;
+    moveAborted := homeAxis.CommandAborted;
+    moveError := homeAxis.Error;
+    moveErrorId := homeAxis.ErrorID;
+ELSIF executeAbsolute THEN
+    moveDone := absoluteMotion.Done;
+    moveAborted := absoluteMotion.CommandAborted;
+    moveError := absoluteMotion.Error;
+    moveErrorId := absoluteMotion.ErrorID;
+ELSIF executeRelative THEN
+    moveDone := relativeMotion.Done;
+    moveAborted := relativeMotion.CommandAborted;
+    moveError := relativeMotion.Error;
+    moveErrorId := relativeMotion.ErrorID;
+ELSIF executeVelocity THEN
+    moveAborted := velocityMotion.CommandAborted;
+    moveError := velocityMotion.Error;
+    moveErrorId := velocityMotion.ErrorID;
+END_IF;
+
+IF moveError THEN
+    Trip(Source := AxisFault.Motion, Code := moveErrorId);
+ELSIF moveAborted THEN
+    Trip(Source := AxisFault.UnexpectedAbort, Code := SMC_ERROR.SMC_NO_ERROR);
+ELSIF moveDone THEN
+    result := AxisResult.Done;
+    // Give this Execute input a low scan before accepting another finite move.
+    rearmMotion := TRUE;
+    state := AxisState.Ready;
+END_IF;
+
+IF executeStop THEN
+    IF stopMotion.Error THEN
+        stopErrorId := stopMotion.ErrorID;
+        forcePowerOff := TRUE;
+        Trip(Source := AxisFault.Stop, Code := stopMotion.ErrorID);
+    ELSIF stopMotion.Done THEN
+        stopReleased := TRUE;
+    END_IF;
+END_IF;
+
+boundData.Actual.State := state;
+boundData.Actual.ActiveMode := activeDemand.Mode;
+IF state &lt;&gt; AxisState.Executing AND state &lt;&gt; AxisState.Stopping THEN
+    boundData.Actual.ActiveMode := AxisMode.Idle;
+END_IF;
+boundData.Actual.Ready := state = AxisState.Ready AND powerRequested AND
+    demand.Mode &lt;&gt; AxisMode.Disabled AND powerControl.Status AND
+    readStatus.Valid AND readStatus.StandStill AND NOT requireIdle AND NOT rearmMotion;
+boundData.Actual.RearmRequired := requireIdle;
+boundData.Actual.PowerReady := powerControl.Status;
+boundData.Actual.RegulatorOn := powerControl.bRegulatorRealState;
+boundData.Actual.StatusValid := readStatus.Valid;
+boundData.Actual.Disabled := readStatus.Valid AND readStatus.Disabled;
+boundData.Actual.Standstill := readStatus.Valid AND readStatus.StandStill;
+boundData.Actual.ErrorStop := readStatus.Valid AND readStatus.ErrorStop;
+boundData.Actual.Stopping := readStatus.Valid AND readStatus.Stopping;
+boundData.Actual.Homing := readStatus.Valid AND readStatus.Homing;
+boundData.Actual.DiscreteMotion := readStatus.Valid AND readStatus.DiscreteMotion;
+boundData.Actual.ContinuousMotion := readStatus.Valid AND readStatus.ContinuousMotion;
+boundData.Actual.SynchronizedMotion := readStatus.Valid AND readStatus.SynchronizedMotion;
+boundData.Actual.PositionValid := readPosition.Valid;
+boundData.Actual.Position := readPosition.Position;
+boundData.Actual.VelocityValid := readVelocity.Valid;
+boundData.Actual.Velocity := readVelocity.Velocity;
+boundData.Actual.AtVelocity := executeVelocity AND state = AxisState.Executing AND velocityMotion.InVelocity;
+boundData.Actual.LastMode := lastMode;
+boundData.Actual.LastCommandId := activeDemand.CommandId;
+boundData.Actual.Result := result;
+boundData.Actual.Fault := fault;
+boundData.Actual.ErrorId := errorId;
+boundData.Actual.StopErrorId := stopErrorId;
+boundData.Actual.ResetErrorId := resetErrorId;
+boundData.Actual.DriveErrorValid := readAxisError.Valid;
+boundData.Actual.DriveError := readAxisError.Valid AND readAxisError.AxisError;
+boundData.Actual.DriveErrorId := readAxisError.AxisErrorID;
+boundData.Actual.SoftwareLimit := readAxisError.Valid AND readAxisError.SWEndSwitchActive;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="Bind" ObjectId="3c8d7661-8d08-4e42-a83a-b78df85459fc">
+              <interface>
+                <returnType>
+                  <BOOL />
+                </returnType>
+                <inOutVars>
+                  <variable name="Axis">
+                    <type>
+                      <derived name="AXIS_REF_SM3" />
+                    </type>
+                  </variable>
+                  <variable name="Data">
+                    <type>
+                      <derived name="AxisData" />
+                    </type>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC Bind : BOOL
+VAR_IN_OUT
+    Axis : AXIS_REF_SM3;
+    Data : AxisData;
+END_VAR</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </inOutVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">Bind := FALSE;
+IF NOT bindingSet THEN
+    boundAxis REF= Axis;
+    boundData REF= Data;
+    bindingSet := TRUE;
+    Bind := TRUE;
+ELSIF IsBound() THEN
+    Bind := (ADR(boundAxis) = ADR(Axis)) AND (ADR(boundData) = ADR(Data));
+END_IF;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC Bind : BOOL
+VAR_IN_OUT
+    Axis : AXIS_REF_SM3;
+    Data : AxisData;
+END_VAR</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="ClearFault" ObjectId="70a4ce5a-3aa5-4410-9422-49fc0da24bf7">
+              <interface>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                    <AccessModifiers Private="true" />
+                  </data>
+                </addData>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">fault := AxisFault.None;
+errorId := SMC_ERROR.SMC_NO_ERROR;
+stopErrorId := SMC_ERROR.SMC_NO_ERROR;
+resetErrorId := SMC_ERROR.SMC_NO_ERROR;
+forcePowerOff := FALSE;
+state := AxisState.Enabling;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PRIVATE ClearFault</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="Disable" ObjectId="009b2745-2379-4fbb-be2d-225a49524060">
+              <interface />
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+boundData.Desired.Mode := AxisMode.Disabled;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC Disable</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="Enable" ObjectId="2414b31c-0a65-4fbe-bc85-be2718c4bf63">
+              <interface />
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+boundData.Desired.Mode := AxisMode.Idle;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC Enable</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="Home" ObjectId="f75fe99c-4ea6-419f-b44c-9a9c595c1634">
+              <interface>
+                <inputVars>
+                  <variable name="ReferencePosition">
+                    <type>
+                      <LREAL />
+                    </type>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC Home
+VAR_INPUT
+    ReferencePosition : LREAL;
+END_VAR</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </inputVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+boundData.Desired.Position := ReferencePosition;
+boundData.Desired.CommandId := NextId(CurrentId := boundData.Desired.CommandId);
+boundData.Desired.Mode := AxisMode.Home;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC Home
+VAR_INPUT
+    ReferencePosition : LREAL;
+END_VAR</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="IsBound" ObjectId="7f9e641c-5695-4efb-9677-fb3478a5dadb">
+              <interface>
+                <returnType>
+                  <BOOL />
+                </returnType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                    <AccessModifiers Private="true" />
+                  </data>
+                </addData>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IsBound := __ISVALIDREF(boundAxis) AND __ISVALIDREF(boundData);</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PRIVATE IsBound : BOOL</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="Jog" ObjectId="869481ff-1ab8-41c5-b1c4-68b85966fc6d">
+              <interface>
+                <inputVars>
+                  <variable name="Forward">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="Reverse">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="Speed">
+                    <type>
+                      <LREAL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> Positive axis units/s.</xhtml>
+                    </documentation>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC Jog
+VAR_INPUT
+    Forward : BOOL;
+    Reverse : BOOL;
+    Speed   : LREAL; // Positive axis units/s.
+END_VAR</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </inputVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+IF Forward &lt;&gt; Reverse THEN
+    boundData.Desired.Velocity := Speed;
+    IF Forward THEN
+        boundData.Desired.Mode := AxisMode.JogForward;
+    ELSE
+        boundData.Desired.Mode := AxisMode.JogReverse;
+    END_IF;
+ELSIF boundData.Desired.Mode = AxisMode.JogForward OR boundData.Desired.Mode = AxisMode.JogReverse THEN
+    boundData.Desired.Mode := AxisMode.Idle;
+END_IF;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC Jog
+VAR_INPUT
+    Forward : BOOL;
+    Reverse : BOOL;
+    Speed   : LREAL; // Positive axis units/s.
+END_VAR</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="MoveAbsolute" ObjectId="0bf9a688-36c1-453e-9510-72eb91515ef4">
+              <interface>
+                <inputVars>
+                  <variable name="Position">
+                    <type>
+                      <LREAL />
+                    </type>
+                  </variable>
+                  <variable name="Speed">
+                    <type>
+                      <LREAL />
+                    </type>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC MoveAbsolute
+VAR_INPUT
+    Position : LREAL;
+    Speed    : LREAL;
+END_VAR</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </inputVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+boundData.Desired.Position := Position;
+boundData.Desired.Velocity := Speed;
+boundData.Desired.CommandId := NextId(CurrentId := boundData.Desired.CommandId);
+boundData.Desired.Mode := AxisMode.Absolute;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC MoveAbsolute
+VAR_INPUT
+    Position : LREAL;
+    Speed    : LREAL;
+END_VAR</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="MoveRelative" ObjectId="d16fe543-9a3f-4efc-a903-fe625795bd40">
+              <interface>
+                <inputVars>
+                  <variable name="Distance">
+                    <type>
+                      <LREAL />
+                    </type>
+                  </variable>
+                  <variable name="Speed">
+                    <type>
+                      <LREAL />
+                    </type>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC MoveRelative
+VAR_INPUT
+    Distance : LREAL;
+    Speed    : LREAL;
+END_VAR</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </inputVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+boundData.Desired.Distance := Distance;
+boundData.Desired.Velocity := Speed;
+boundData.Desired.CommandId := NextId(CurrentId := boundData.Desired.CommandId);
+boundData.Desired.Mode := AxisMode.Relative;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC MoveRelative
+VAR_INPUT
+    Distance : LREAL;
+    Speed    : LREAL;
+END_VAR</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="NextId" ObjectId="9b77e140-e482-41df-941b-ba5aaed551a3">
+              <interface>
+                <returnType>
+                  <UDINT />
+                </returnType>
+                <inputVars>
+                  <variable name="CurrentId">
+                    <type>
+                      <UDINT />
+                    </type>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PRIVATE NextId : UDINT
+VAR_INPUT
+    CurrentId : UDINT;
+END_VAR</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </inputVars>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                    <AccessModifiers Private="true" />
+                  </data>
+                </addData>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IF CurrentId = UDINT#4294967295 THEN
+    NextId := 1;
+ELSE
+    NextId := CurrentId + 1;
+END_IF;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PRIVATE NextId : UDINT
+VAR_INPUT
+    CurrentId : UDINT;
+END_VAR</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="ResetFault" ObjectId="09a4d288-e834-4ebe-8b10-9821f6345953">
+              <interface />
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+IF state = AxisState.Faulted THEN
+    boundData.Desired.Mode := AxisMode.Idle;
+    boundData.Desired.ResetId := NextId(CurrentId := boundData.Desired.ResetId);
+END_IF;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC ResetFault</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="Start" ObjectId="373f35f8-fca4-4760-b9e2-a4c3358350df">
+              <interface>
+                <inputVars>
+                  <variable name="Speed">
+                    <type>
+                      <LREAL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> Signed axis units/s.</xhtml>
+                    </documentation>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC Start
+VAR_INPUT
+    Speed : LREAL; // Signed axis units/s.
+END_VAR</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </inputVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+boundData.Desired.Velocity := Speed;
+boundData.Desired.Mode := AxisMode.Velocity;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC Start
+VAR_INPUT
+    Speed : LREAL; // Signed axis units/s.
+END_VAR</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="Stop" ObjectId="b59988a7-b4b9-4631-a573-2c1b49b40368">
+              <interface />
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT IsBound() THEN
+    RETURN;
+END_IF;
+
+IF boundData.Desired.Mode &lt;&gt; AxisMode.Disabled THEN
+    boundData.Desired.Mode := AxisMode.Idle;
+END_IF;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PUBLIC Stop</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="Trip" ObjectId="a5ca1184-7090-459d-874d-1495cd77beaf">
+              <interface>
+                <inputVars>
+                  <variable name="Source">
+                    <type>
+                      <derived name="AxisFault" />
+                    </type>
+                  </variable>
+                  <variable name="Code">
+                    <type>
+                      <derived name="SMC_ERROR" />
+                    </type>
+                  </variable>
+                  <addData>
+                    <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                      <InterfaceAsPlainText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PRIVATE Trip
+VAR_INPUT
+    Source : AxisFault;
+    Code   : SMC_ERROR;
+END_VAR</xhtml>
+                      </InterfaceAsPlainText>
+                    </data>
+                  </addData>
+                </inputVars>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                    <AccessModifiers Private="true" />
+                  </data>
+                </addData>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">IF fault = AxisFault.None THEN
+    fault := Source;
+    errorId := Code;
+END_IF;
+requireIdle := TRUE;
+IF result = AxisResult.Running OR state = AxisState.Stopping THEN
+    result := AxisResult.Failed;
+END_IF;
+
+IF forcePowerOff OR (readStatus.Valid AND readStatus.ErrorStop) THEN
+    state := AxisState.Faulted;
+ELSIF state = AxisState.Executing AND powerControl.Status THEN
+    stopReleased := FALSE;
+    state := AxisState.Stopping;
+ELSIF state &lt;&gt; AxisState.Stopping THEN
+    state := AxisState.Faulted;
+END_IF;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD PRIVATE Trip
+VAR_INPUT
+    Source : AxisFault;
+    Code   : SMC_ERROR;
+END_VAR</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK AxisCtrl
+VAR
+    boundAxis           : REFERENCE TO AXIS_REF_SM3;
+    boundData           : REFERENCE TO AxisData;
+    bindingSet          : BOOL;
+
+    powerControl        : MC_Power;
+    readStatus          : MC_ReadStatus;
+    readPosition        : MC_ReadActualPosition;
+    readVelocity        : MC_ReadActualVelocity;
+    readAxisError       : MC_ReadAxisError;
+    homeAxis            : MC_Home;
+    absoluteMotion      : MC_MoveAbsolute;
+    relativeMotion      : MC_MoveRelative;
+    velocityMotion      : MC_MoveVelocity;
+    stopMotion          : MC_Stop;
+    resetAxis           : MC_Reset;
+
+    state               : AxisState;
+    fault               : AxisFault;
+    lastMode            : AxisMode;
+    result              : AxisResult;
+    errorId             : SMC_ERROR;
+    stopErrorId         : SMC_ERROR;
+    resetErrorId        : SMC_ERROR;
+    activeDemand        : AxisDemand;
+    activeDynamics      : AxisDynamics;
+    runVelocity         : LREAL;
+    runDirection        : MC_DIRECTION;
+    lastFiniteCommandId : UDINT;
+    lastResetId         : UDINT;
+    stopReleased        : BOOL;
+    forcePowerOff       : BOOL;
+    requireIdle         : BOOL;
+    rearmMotion         : BOOL;
+END_VAR
+VAR_TEMP
+    demand              : AxisDemand;
+    powerRequested      : BOOL;
+    resetRequested      : BOOL;
+    finiteMove          : BOOL;
+    continuousMove      : BOOL;
+    motionRequested     : BOOL;
+    executeHome         : BOOL;
+    executeAbsolute     : BOOL;
+    executeRelative     : BOOL;
+    executeVelocity     : BOOL;
+    executeStop         : BOOL;
+    executeReset        : BOOL;
+    moveDone            : BOOL;
+    moveAborted         : BOOL;
+    moveError           : BOOL;
+    moveErrorId         : SMC_ERROR;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>bccb08ba-726e-4420-bfae-13c1fbe9a7fa</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Folder Name="AxisControl">
+          <Folder Name="Types">
+            <Object Name="AxisActual" ObjectId="21c82bf5-22e6-4c03-99c0-2517b2e5c1c4" />
+            <Object Name="AxisData" ObjectId="7cc9335c-8495-4df0-8193-875ab357d851" />
+            <Object Name="AxisDemand" ObjectId="af96e1e8-2fdd-48e1-84dc-08d03111d513" />
+            <Object Name="AxisDynamics" ObjectId="5de074b5-51c6-4842-a8ff-41aa534493ba" />
+            <Object Name="AxisFault" ObjectId="98d13e10-c574-4c4a-8068-8c03a2a3651b" />
+            <Object Name="AxisMode" ObjectId="58102c40-632a-4d15-82f5-360d7df876c0" />
+            <Object Name="AxisResult" ObjectId="e9233383-aac7-4aa8-8b7b-db34805b180a" />
+            <Object Name="AxisState" ObjectId="c0959352-30f7-4dbd-b08d-0579c7f0dcf4" />
+          </Folder>
+          <Object Name="AxisCtrl" ObjectId="bccb08ba-726e-4420-bfae-13c1fbe9a7fa">
+            <Object Name="Bind" ObjectId="3c8d7661-8d08-4e42-a83a-b78df85459fc" />
+            <Object Name="ClearFault" ObjectId="70a4ce5a-3aa5-4410-9422-49fc0da24bf7" />
+            <Object Name="Disable" ObjectId="009b2745-2379-4fbb-be2d-225a49524060" />
+            <Object Name="Enable" ObjectId="2414b31c-0a65-4fbe-bc85-be2718c4bf63" />
+            <Object Name="Home" ObjectId="f75fe99c-4ea6-419f-b44c-9a9c595c1634" />
+            <Object Name="IsBound" ObjectId="7f9e641c-5695-4efb-9677-fb3478a5dadb" />
+            <Object Name="Jog" ObjectId="869481ff-1ab8-41c5-b1c4-68b85966fc6d" />
+            <Object Name="MoveAbsolute" ObjectId="0bf9a688-36c1-453e-9510-72eb91515ef4" />
+            <Object Name="MoveRelative" ObjectId="d16fe543-9a3f-4efc-a903-fe625795bd40" />
+            <Object Name="NextId" ObjectId="9b77e140-e482-41df-941b-ba5aaed551a3" />
+            <Object Name="ResetFault" ObjectId="09a4d288-e834-4ebe-8b10-9821f6345953" />
+            <Object Name="Start" ObjectId="373f35f8-fca4-4760-b9e2-a4c3358350df" />
+            <Object Name="Stop" ObjectId="b59988a7-b4b9-4631-a573-2c1b49b40368" />
+            <Object Name="Trip" ObjectId="a5ca1184-7090-459d-874d-1495cd77beaf" />
+          </Object>
+        </Folder>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

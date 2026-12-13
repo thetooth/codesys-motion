@@ -4,8 +4,6 @@ VAR_INPUT
     Code   : SMC_ERROR;
 END_VAR
 
-// IMPLEMENTATION
-
 IF fault = AxisFault.None THEN
     fault := Source;
     errorId := Code;
@@ -23,3 +21,4 @@ ELSIF state = AxisState.Executing AND powerControl.Status THEN
 ELSIF state <> AxisState.Stopping THEN
     state := AxisState.Faulted;
 END_IF;
+END_METHOD

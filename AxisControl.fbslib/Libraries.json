@@ -1,0 +1,46 @@
+{
+  "references": {
+    "SM3_Basic": {
+      "$type": "ManagedLibrary",
+      "libraryId": "SM3_Basic, 4.20.0 (CODESYS)",
+      "allowUnqualifiedAccess": true
+    }
+  },
+  "placeholderOverrides": {
+    "CAA Callback": "CAA Callback Extern, * (CAA Technical Workgroup)",
+    "CAA Device Diagnosis": "CAA Device Diagnosis, * (CAA Technical Workgroup)",
+    "CAA ResMan": "CAA Ressource Manager Extern, * (CAA Technical Workgroup)",
+    "CAA Types": "CAA Types Extern, * (CAA Technical Workgroup)",
+    "CmpApp": "CmpApp, * (System)",
+    "CmpAsyncMgr": "CmpAsyncMgr, * (System)",
+    "CmpEventMgr": "CmpEventMgr, * (System)",
+    "CmpEventMgr Implementation": "CmpEventMgr Implementation, * (System)",
+    "CmpIecTask": "CmpIecTask, * (System)",
+    "CmpIoConfig Implementation": "CmpIoConfig Implementation, * (System)",
+    "CmpIoMgr Implementation": "CmpIoMgr Implementation, * (System)",
+    "CmpLog": "CmpLog, * (System)",
+    "CmpSettings": "CmpSettings, * (System)",
+    "CommFB": "CommFB, * (3S - Smart Software Solutions GmbH)",
+    "Component Manager": "Component Manager, * (System)",
+    "IoStandard": "IoStandard, * (System)",
+    "SM3_CPKernelDefaults": "SM3_CPKernelDefaults, * (CODESYS)",
+    "SM3_CommonPublic": "SM3_CommonPublic, * (CODESYS)",
+    "SM3_Error": "SM3_Error, * (CODESYS)",
+    "SM3_Math": "SM3_Math, * (CODESYS)",
+    "SM3_RBase": "SM3_RBase, * (CODESYS)",
+    "SM3_Ramps": "SM3_Ramps, * (CODESYS)",
+    "SM3_Shared": "SM3_Shared, * (CODESYS)",
+    "SM3_StringUtils": "SM3_StringUtils, * (CODESYS)",
+    "SM3_TrajectoryGeneration": "SM3_TrajectoryGeneration, * (CODESYS)",
+    "SysCpuHandling": "SysCpuHandling, * (System)",
+    "SysDir": "SysDir, * (System)",
+    "SysExcept": "SysExcept, * (System)",
+    "SysFile": "SysFile, * (System)",
+    "SysMem": "SysMem, * (System)",
+    "SysTarget": "SysTarget, * (System)",
+    "SysTime": "SysTime, * (System)",
+    "SysTimeCore": "SysTimeCore, * (System)",
+    "SysTimeRtc": "SysTimeRtc, * (System)"
+  },
+  "libraryParameters": {}
+}

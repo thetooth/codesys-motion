@@ -1,5 +1,4 @@
 METHOD PRIVATE IsBound : BOOL
 
-// IMPLEMENTATION
-
 IsBound := __ISVALIDREF(boundAxis) AND __ISVALIDREF(boundData);
+END_METHOD

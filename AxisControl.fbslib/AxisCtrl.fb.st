@@ -53,8 +53,6 @@ VAR_TEMP
     moveErrorId         : SMC_ERROR;
 END_VAR
 
-// IMPLEMENTATION
-
 IF NOT IsBound() THEN
     RETURN;
 END_IF;
@@ -288,3 +286,4 @@ boundData.Actual.DriveErrorValid := readAxisError.Valid;
 boundData.Actual.DriveError := readAxisError.Valid AND readAxisError.AxisError;
 boundData.Actual.DriveErrorId := readAxisError.AxisErrorID;
 boundData.Actual.SoftwareLimit := readAxisError.Valid AND readAxisError.SWEndSwitchActive;
+END_FUNCTION_BLOCK
