@@ -10,6 +10,6 @@ END_IF;
 
 boundData.Desired.Distance := Distance;
 boundData.Desired.Velocity := Speed;
-boundData.Desired.CommandId := NextId(CurrentId := boundData.Desired.CommandId);
+BeginCommand();
 boundData.Desired.Mode := AxisMode.Relative;
 END_METHOD

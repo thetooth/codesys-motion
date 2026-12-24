@@ -20,8 +20,12 @@ STRUCT
     VelocityValid      : BOOL;
     Velocity           : LREAL;
     AtVelocity         : BOOL; // Target velocity reached for this continuous command.
+    QueueCount         : UINT; // Includes the lookahead move, excludes the active move.
+    QueueFull          : BOOL;
+    ActiveCommandId    : UDINT; // Zero outside finite execution.
+    LastCompletedId    : UDINT; // Last successful finite move, including intermediate points.
     LastMode           : AxisMode;
-    LastCommandId      : UDINT; // Accepted finite command ID, or zero for continuous motion.
+    LastCommandId      : UDINT; // Original request ID for Result across all segments, zero for continuous motion.
     Result             : AxisResult;
     Fault              : AxisFault; // First fault remains latched until acknowledgement.
     ErrorId            : SMC_ERROR; // PLCopen block error associated with Fault, if available.

@@ -4,6 +4,7 @@ VAR_INPUT
     Code   : SMC_ERROR;
 END_VAR
 
+count := 0;
 IF fault = AxisFault.None THEN
     fault := Source;
     errorId := Code;

@@ -8,6 +8,6 @@ IF NOT IsBound() THEN
 END_IF;
 
 boundData.Desired.Position := ReferencePosition;
-boundData.Desired.CommandId := NextId(CurrentId := boundData.Desired.CommandId);
+BeginCommand();
 boundData.Desired.Mode := AxisMode.Home;
 END_METHOD

@@ -18,6 +18,7 @@ SOURCE = os.path.join(ROOT, "AxisControl.fbslib")
 BLOCK = "AxisCtrl"
 DUTS = (
     ("AxisActual", DutType.Structure),
+    ("AxisBlend", DutType.Enumeration),
     ("AxisData", DutType.Structure),
     ("AxisDemand", DutType.Structure),
     ("AxisDynamics", DutType.Structure),

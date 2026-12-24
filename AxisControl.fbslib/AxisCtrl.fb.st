@@ -1,4 +1,7 @@
 FUNCTION_BLOCK AxisCtrl
+VAR CONSTANT
+    capacity : UINT := 8;
+END_VAR
 VAR
     boundAxis           : REFERENCE TO AXIS_REF_SM3;
     boundData           : REFERENCE TO AxisData;
@@ -10,8 +13,18 @@ VAR
     readVelocity        : MC_ReadActualVelocity;
     readAxisError       : MC_ReadAxisError;
     homeAxis            : MC_Home;
-    absoluteMotion      : MC_MoveAbsolute;
-    relativeMotion      : MC_MoveRelative;
+    absoluteMotion      : ARRAY[0..2] OF MC_MoveAbsolute;
+    relativeMotion      : ARRAY[0..2] OF MC_MoveRelative;
+    moves               : ARRAY[0..capacity-1] OF AxisDemand;
+    buffers             : ARRAY[0..capacity-1] OF MC_BUFFER_MODE;
+    head, count         : UINT;
+    queueRootId         : UDINT;
+    queueRootMode       : AxisMode;
+    issuedId            : UDINT;
+    rootMode            : AxisMode;
+    slot                : UINT;
+    activeBuffer        : MC_BUFFER_MODE;
+    lastCompletedId     : UDINT;
     velocityMotion      : MC_MoveVelocity;
     stopMotion          : MC_Stop;
     resetAxis           : MC_Reset;
@@ -42,6 +55,12 @@ VAR_TEMP
     continuousMove      : BOOL;
     motionRequested     : BOOL;
     executeHome         : BOOL;
+    positioning         : BOOL;
+    index, offset       : UINT;
+    segment             : AxisDemand;
+    buffer              : MC_BUFFER_MODE;
+    segmentDone         : BOOL;
+    successorDone       : BOOL;
     executeAbsolute     : BOOL;
     executeRelative     : BOOL;
     executeVelocity     : BOOL;
@@ -58,6 +77,9 @@ IF NOT IsBound() THEN
 END_IF;
 
 demand := boundData.Desired;
+IF demand.CommandId <> queueRootId OR demand.Mode <> queueRootMode THEN
+    count := 0;
+END_IF;
 executeReset := FALSE;
 moveDone := FALSE;
 moveAborted := FALSE;
@@ -85,6 +107,11 @@ motionRequested := continuousMove OR
 IF state <> AxisState.Faulted AND state <> AxisState.Resetting THEN
     IF readStatus.Valid AND readStatus.ErrorStop THEN
         Trip(Source := AxisFault.AxisErrorStop, Code := SMC_ERROR.SMC_NO_ERROR);
+    ELSIF readStatus.Valid AND readStatus.Stopping AND state <> AxisState.Stopping THEN
+        count := 0;
+        IF state = AxisState.Executing THEN
+            Trip(Source := AxisFault.UnexpectedAbort, Code := SMC_ERROR.SMC_NO_ERROR);
+        END_IF;
     ELSIF NOT powerControl.Status AND
         (state = AxisState.Executing OR
          (state = AxisState.Stopping AND NOT stopReleased)) THEN
@@ -122,6 +149,11 @@ CASE state OF
                     Trip(Source := AxisFault.InvalidRequest, Code := SMC_ERROR.SMC_NO_ERROR);
                 ELSE
                     activeDemand := demand;
+                    rootMode := demand.Mode;
+                    activeBuffer := MC_BUFFER_MODE.Aborting;
+                    IF finiteMove AND count = 0 THEN
+                        issuedId := demand.CommandId;
+                    END_IF;
                     activeDynamics := boundData.MotionDynamics;
                     runVelocity := ABS(demand.Velocity);
                     runDirection := MC_DIRECTION.positive;
@@ -143,9 +175,10 @@ CASE state OF
         END_IF;
 
     AxisState.Executing:
-        IF demand.Mode <> activeDemand.Mode OR
-            (finiteMove AND demand.CommandId <> activeDemand.CommandId) OR
+        IF demand.Mode <> rootMode OR
+            (finiteMove AND demand.CommandId <> lastFiniteCommandId) OR
             (continuousMove AND demand.Velocity <> activeDemand.Velocity) THEN
+            count := 0;
             result := AxisResult.Interrupted;
             stopReleased := FALSE;
             state := AxisState.Stopping;
@@ -186,20 +219,59 @@ END_CASE;
 // All motion blocks are called every scan, including after interruption.
 rearmMotion := FALSE;
 executeHome := state = AxisState.Executing AND activeDemand.Mode = AxisMode.Home;
-executeAbsolute := state = AxisState.Executing AND activeDemand.Mode = AxisMode.Absolute;
-executeRelative := state = AxisState.Executing AND activeDemand.Mode = AxisMode.Relative;
-executeVelocity := state = AxisState.Executing AND NOT (executeHome OR executeAbsolute OR executeRelative);
+positioning := state = AxisState.Executing AND
+    (activeDemand.Mode = AxisMode.Absolute OR activeDemand.Mode = AxisMode.Relative);
+executeVelocity := state = AxisState.Executing AND NOT (executeHome OR positioning);
 executeStop := state = AxisState.Stopping AND NOT stopReleased;
 
 homeAxis(Axis := boundAxis, Execute := executeHome, Position := activeDemand.Position);
-absoluteMotion(Axis := boundAxis, Execute := executeAbsolute, Position := activeDemand.Position,
-    Velocity := activeDemand.Velocity, Acceleration := activeDynamics.Acceleration,
-    Deceleration := activeDynamics.Deceleration, Jerk := activeDynamics.Jerk,
-    Direction := MC_DIRECTION.shortest, BufferMode := MC_BUFFER_MODE.Aborting);
-relativeMotion(Axis := boundAxis, Execute := executeRelative, Distance := activeDemand.Distance,
-    Velocity := activeDemand.Velocity, Acceleration := activeDynamics.Acceleration,
-    Deceleration := activeDynamics.Deceleration, Jerk := activeDynamics.Jerk,
-    BufferMode := MC_BUFFER_MODE.Aborting);
+
+// Call in trajectory order. Keep the FIFO head until promotion, so the
+// successor retains its instance, Execute level and parameters across scans.
+// The third pair receives a low scan before reuse even on consecutive handoffs.
+successorDone := FALSE;
+FOR offset := 0 TO 2 DO
+    index := (slot + offset) MOD 3;
+    segment := activeDemand;
+    buffer := activeBuffer;
+    IF offset = 1 AND count > 0 THEN
+        segment := moves[head];
+        buffer := buffers[head];
+    END_IF;
+    executeAbsolute := FALSE;
+    executeRelative := FALSE;
+    IF positioning AND NOT moveError AND NOT moveAborted AND
+        (offset = 0 OR (offset = 1 AND count > 0)) THEN
+        executeAbsolute := segment.Mode = AxisMode.Absolute;
+        executeRelative := segment.Mode = AxisMode.Relative;
+    END_IF;
+    absoluteMotion[index](Axis := boundAxis, Execute := executeAbsolute, Position := segment.Position,
+        Velocity := segment.Velocity, Acceleration := activeDynamics.Acceleration,
+        Deceleration := activeDynamics.Deceleration, Jerk := activeDynamics.Jerk,
+        Direction := MC_DIRECTION.shortest, BufferMode := buffer);
+    relativeMotion[index](Axis := boundAxis, Execute := executeRelative, Distance := segment.Distance,
+        Velocity := segment.Velocity, Acceleration := activeDynamics.Acceleration,
+        Deceleration := activeDynamics.Deceleration, Jerk := activeDynamics.Jerk,
+        BufferMode := buffer);
+    IF executeAbsolute OR executeRelative THEN
+        IF executeAbsolute THEN
+            segmentDone := absoluteMotion[index].Done;
+            moveAborted := absoluteMotion[index].CommandAborted;
+            moveError := absoluteMotion[index].Error;
+            moveErrorId := absoluteMotion[index].ErrorID;
+        ELSE
+            segmentDone := relativeMotion[index].Done;
+            moveAborted := relativeMotion[index].CommandAborted;
+            moveError := relativeMotion[index].Error;
+            moveErrorId := relativeMotion[index].ErrorID;
+        END_IF;
+        IF offset = 0 THEN
+            moveDone := segmentDone;
+        ELSE
+            successorDone := segmentDone;
+        END_IF;
+    END_IF;
+END_FOR;
 velocityMotion(Axis := boundAxis, Execute := executeVelocity, Velocity := runVelocity,
     Acceleration := activeDynamics.Acceleration, Deceleration := activeDynamics.Deceleration,
     Jerk := activeDynamics.Jerk, Direction := runDirection, BufferMode := MC_BUFFER_MODE.Aborting);
@@ -207,22 +279,12 @@ stopMotion(Axis := boundAxis, Execute := executeStop, Deceleration := activeDyna
     Jerk := activeDynamics.StopJerk);
 resetAxis(Axis := boundAxis, Execute := executeReset);
 
-// Inspect only the block which owned this scan. CommandAborted from a planned stop is expected.
+// Positioning results were collected in trajectory order. CommandAborted from a planned stop is expected.
 IF executeHome THEN
     moveDone := homeAxis.Done;
     moveAborted := homeAxis.CommandAborted;
     moveError := homeAxis.Error;
     moveErrorId := homeAxis.ErrorID;
-ELSIF executeAbsolute THEN
-    moveDone := absoluteMotion.Done;
-    moveAborted := absoluteMotion.CommandAborted;
-    moveError := absoluteMotion.Error;
-    moveErrorId := absoluteMotion.ErrorID;
-ELSIF executeRelative THEN
-    moveDone := relativeMotion.Done;
-    moveAborted := relativeMotion.CommandAborted;
-    moveError := relativeMotion.Error;
-    moveErrorId := relativeMotion.ErrorID;
 ELSIF executeVelocity THEN
     moveAborted := velocityMotion.CommandAborted;
     moveError := velocityMotion.Error;
@@ -234,10 +296,28 @@ IF moveError THEN
 ELSIF moveAborted THEN
     Trip(Source := AxisFault.UnexpectedAbort, Code := SMC_ERROR.SMC_NO_ERROR);
 ELSIF moveDone THEN
-    result := AxisResult.Done;
-    // Give this Execute input a low scan before accepting another finite move.
-    rearmMotion := TRUE;
-    state := AxisState.Ready;
+    // At most two blocks can finish together (for example, a zero distance).
+    FOR offset := 0 TO 1 DO
+        lastCompletedId := activeDemand.CommandId;
+        IF count = 0 THEN
+            result := AxisResult.Done;
+            rearmMotion := TRUE;
+            state := AxisState.Ready;
+            EXIT;
+        END_IF;
+        activeDemand := moves[head];
+        activeBuffer := buffers[head];
+        lastMode := activeDemand.Mode;
+        slot := (slot + 1) MOD 3;
+        head := (head + 1) MOD capacity;
+        count := count - 1;
+        IF offset = 1 THEN
+            // No block was submitted beyond the completed pair.
+            activeBuffer := MC_BUFFER_MODE.Aborting;
+        ELSIF NOT successorDone THEN
+            EXIT;
+        END_IF;
+    END_FOR;
 END_IF;
 
 IF executeStop THEN
@@ -275,8 +355,19 @@ boundData.Actual.Position := readPosition.Position;
 boundData.Actual.VelocityValid := readVelocity.Valid;
 boundData.Actual.Velocity := readVelocity.Velocity;
 boundData.Actual.AtVelocity := executeVelocity AND state = AxisState.Executing AND velocityMotion.InVelocity;
+boundData.Actual.QueueCount := count;
+boundData.Actual.QueueFull := count >= capacity;
+boundData.Actual.ActiveCommandId := 0;
+IF state = AxisState.Executing THEN
+    boundData.Actual.ActiveCommandId := activeDemand.CommandId;
+END_IF;
+boundData.Actual.LastCompletedId := lastCompletedId;
 boundData.Actual.LastMode := lastMode;
-boundData.Actual.LastCommandId := activeDemand.CommandId;
+// Result belongs to the original request, even after a queued segment takes over.
+boundData.Actual.LastCommandId := 0;
+IF activeDemand.CommandId <> 0 THEN
+    boundData.Actual.LastCommandId := lastFiniteCommandId;
+END_IF;
 boundData.Actual.Result := result;
 boundData.Actual.Fault := fault;
 boundData.Actual.ErrorId := errorId;

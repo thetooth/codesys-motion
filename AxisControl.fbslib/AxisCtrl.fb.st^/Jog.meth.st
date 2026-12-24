@@ -10,6 +10,7 @@ IF NOT IsBound() THEN
 END_IF;
 
 IF Forward <> Reverse THEN
+    count := 0;
     boundData.Desired.Velocity := Speed;
     IF Forward THEN
         boundData.Desired.Mode := AxisMode.JogForward;

@@ -152,8 +152,7 @@ END_IF;
 
 // Read the feedback published on the previous scan.
 stopEdge(CLK := stopPressed);
-moveDone := feederData.Actual.Result = AxisResult.Done AND
-             feederData.Actual.LastCommandId = feederData.Desired.CommandId;
+moveDone := feeder.IsDone();
 
 IF safetyAsserted THEN
     feeder.Disable();
@@ -246,13 +245,47 @@ feeder();
 | `Start`, `Stop` | Run at signed velocity or request a controlled stop with power retained. Motion requests also request power. |
 | `Jog` | Call every scan with a positive speed and held direction inputs. Releasing both inputs or asserting both ends an active jog. |
 | `Home`, `MoveAbsolute`, `MoveRelative` | Call once per move, using a rising edge for a held pushbutton. Each call creates a fresh command ID. Homing uses the drive's configured routine. Absolute moves use the shortest path on modulo axes, and relative moves use a signed distance. |
+| `IsDone()` | Returns `TRUE` while `Actual.Result = AxisResult.Done` and `Actual.LastCommandId = Desired.CommandId`. Returns `FALSE` before binding. |
 | `ResetFault` | Acknowledge a latched fault from `Faulted`. The method requests powered idle. The controller calls `MC_Reset` when the axis reports `ErrorStop` and clears wrapper faults once the axis is stationary or disabled and the power block is healthy. |
 
 You can write `Desired` directly using the same contract. Set `Mode` and its parameters before the cyclic call. For each finite move, supply a new nonzero `CommandId`. Read `Actual.LastCommandId`, `LastMode`, and `Result` to track the last accepted move. Leave the ID unchanged after completion and the move executes only once. To acknowledge a fault directly, set `Mode := AxisMode.Idle` and change `ResetId` on the same scan while `Actual.State` is `Faulted`. Reset requests are consumed when sampled.
 
-Changing the active motion mode, changing continuous speed or submitting a new finite command during motion goes through `MC_Stop`. The controller releases `MC_Stop.Execute` after `Done` and waits for standstill before accepting the latest demand. There is no command queue. The controller captures `MotionDynamics` when it accepts a move, including `AxisDynamics.StopDeceleration` and `AxisDynamics.StopJerk`. [CODESYS MC_Stop behavior](https://content.helpme-codesys.com/en/libs/SM3_Basic/Current/SM3_Basic/POUs/Movement/MC_Stop.html)
+Changing the active motion mode, changing continuous speed or submitting a new finite command during motion goes through `MC_Stop`. The controller releases `MC_Stop.Execute` after `Done` and waits for standstill before accepting the latest demand. The controller captures `MotionDynamics` when it accepts a move, including `AxisDynamics.StopDeceleration` and `AxisDynamics.StopJerk`. [CODESYS MC_Stop behavior](https://content.helpme-codesys.com/en/libs/SM3_Basic/Current/SM3_Basic/POUs/Movement/MC_Stop.html)
 
 `Actual` reports the wrapper state separately from PLCopen axis feedback. Check `StatusValid`, `PositionValid`, `VelocityValid` and `DriveErrorValid` before using the corresponding values. `Fault` and `ErrorId` preserve the first failure, with separate stop and reset error codes. Power is withdrawn if the controlled stop errors or power readiness is lost during motion. After acknowledgement, keep the demand in `Idle` until `Actual.Ready` is true, then issue a fresh motion request. The stop and disable commands are for process control. Machine safety functions must be handled by the machine's safety system. [CODESYS MC_Reset behavior](https://content.helpme-codesys.com/en/libs/SM3_Basic/Current/SM3_Basic/POUs/AdministrativeConfiguration/MC_Reset.html)
+
+### Queued positioning
+
+Issue the first move and its successors together, before the cyclic call. For example, replace the move branch in the first example with the following, and declare `accepted : BOOL;`.
+
+```iecst
+ELSIF moveEdge.Q AND axisDataX.Actual.Ready THEN
+    axisCtrlX.MoveAbsolute(Position := 100.0, Speed := 50.0);
+    accepted := axisCtrlX.QueueAbsolute(Position := 150.0, Speed := 10.0);
+    IF accepted THEN
+        accepted := axisCtrlX.QueueRelative(Distance := 25.0, Speed := 5.0, Blend := AxisBlend.Stop);
+    END_IF;
+    IF NOT accepted THEN
+        axisCtrlX.Stop(); // Cancel the partial sequence before dispatch.
+    END_IF;
+```
+
+Starting at zero, the axis aims to cross 100 at 10 units/s, stops at 150, then moves another 25 units. To finish at 150, omit the relative move. The optional `Blend` applies at the **start** of the appended move. Both methods default to `AxisBlend.Next`.
+
+| AxisBlend | Requested speed at the junction |
+| --- | --- |
+| `Next` | Appended move's speed |
+| `Previous` | Preceding move's speed |
+| `Low` | Lower of the two |
+| `High` | Higher of the two |
+| `Stop` | Zero, then continue automatically |
+
+Queue early. SoftMotion has one successor available for planning. A late append, a short segment or a reversal can limit the achievable junction speed. The sequence shares the dynamics captured at the first move. [SoftMotion blending behavior](https://content.helpme-codesys.com/en/CODESYS%20SoftMotion/_sm_buffermode_blending.html)
+
+- Append once per segment to a pending or executing position command. The methods return `FALSE` if unbound, full, stopping, faulted, awaiting rearm, missing a position command, replacing an executing command, or given a nonpositive speed or unknown blend. Rejection leaves earlier accepted moves in place.
+- `Actual.QueueCount` includes the successor submitted to SoftMotion and excludes the current move. `QueueFull` means all eight waiting positions are occupied. Check method returns for same-scan submissions.
+- Use `IsDone()` to check completion of the whole sequence. It compares the original request ID with the desired ID so a previous `Done` cannot satisfy a new request awaiting acceptance. Each segment gets its own ID. `Actual.ActiveCommandId` is zero outside finite execution. `LastCompletedId` retains the most recent successful ID. `Result` stays `Running` until the final move finishes or the sequence is interrupted or fails.
+- `Stop()`, disable, replacement commands and faults discard all successors. Reset never resumes them. Wait for `Actual.Ready` before starting a new sequence. An intentional `AxisBlend.Stop` is a programmed waypoint within the sequence.
 
 ## Regenerate the CODESYS 3 XML
 
